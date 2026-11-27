@@ -10,20 +10,47 @@
     <div class="site-layout">
         <aside class="sidebar">
             <a href="index.html" class="site-logo">Компьютерная безопасность</a>
-            <nav>
+            <nav aria-label="Основная навигация">
                 <ul>
                     <li><a href="index.html" aria-current="page">Главная</a></li>
                     <li><a href="articles.html">Все статьи</a></li>
                 </ul>
+
+                <p class="nav-label">Разделы</p>
+
+                <ul>
+                    <li>
+                        <a href="sections/basics.html">Основы ИБ</a>
+                    </li>
+                    <li>
+                        <a href="sections/networks.html">Сети и интернет</a>
+                    </li>
+                    <li>
+                        <a href="sections/operating-systems.html">Операционные системы</a>
+                    </li>
+                    <li>
+                        <a href="sections/web-security.html">Веб-безопасность</a>
+                    </li>
+                    <li>
+                        <a href="sections/cryptography.html">Криптография</a>
+                    </li>
+                    <li>
+                        <a href="sections/personal-security.html">Личная безопасность</a>
+                    </li>
+                </ul>
+
+                <ul class="nav-extra">
+                    <li><a href="glossary.html">Словарь</a></li>
+                    <li><a href="about.html">Об авторах</a></li>
+                </ul>
             </nav>
-        
         </aside>
 
         <div class="page-content">
             <main>
                 <header class="page-header">
                     <h1>Компьютерная безопасность</h1>
-                    <p>Понятно о технологиях, угрозах  защите</p>
+                    <p>Понятно о технологиях, угрозах и защите</p>
                 </header>
 
                 <section class="latest-articles">
@@ -60,10 +87,24 @@
                         <span class="article-category">Личная безопасность</span>
                     </li>
                 </ul>
+                <p class="section-more">
+                    <a href="articles.html" class="text-link">Все статьи...</a>
+                </p>
                 </section>
+
+                <aside class="margin-note" aria-labelledby="note-heading">
+                    <h2 id="note-heading" class="note-label">На полях</h2>
+
+                    <p class="note-term">Принцип наименьших привилегий</p>
+
+                     <p class="note-description">
+                      Пользователю или программе дают только те права,
+                      которые нужны для выполнения их задач.
+                    </p>
+                </aside>
             </main>
 
-            <footer>
+            <footer class="site-footer">
                 <p>Злата и Анна. 2026</p>
             </footer>
 
