@@ -149,7 +149,7 @@ if (articleSearch && articleList && searchStatus) {
 // защита от копирования
 const ProtectedBlocks = document.querySelectorAll("[data-no-copy]");
 
-document.addEventListener("copy", function(event)){
+document.addEventListener("copy", function(event){
     const selection = window.getSelection();
 
     if (!selection || selection.rangeCount === 0){
@@ -166,4 +166,4 @@ document.addEventListener("copy", function(event)){
             }
         }
     }
-}
+});
