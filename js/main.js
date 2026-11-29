@@ -144,3 +144,26 @@ if (articleSearch && articleList && searchStatus) {
 
     filterArticles();
 }
+
+
+// защита от копирования
+const ProtectedBlocks = document.querySelectorAll("[data-no-copy]");
+
+document.addEventListener("copy", function(event)){
+    const selection = window.getSelection();
+
+    if (!selection || selection.rangeCount === 0){
+        return;
+    }
+
+    for (let i = 0; i < selection.rangeCount; i++){
+        const range = selection.getRangeAt(i);
+
+        for (const block of ProtectedBlocks){
+            if(range.intersectsNode(block)){
+                event.preventDefault();
+                return;
+            }
+        }
+    }
+}
