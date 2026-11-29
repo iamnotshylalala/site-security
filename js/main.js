@@ -104,3 +104,43 @@ if (themeButton) {
         }
     });
 }
+
+const articleSearch = document.querySelector("#article-search");
+const articleList = document.querySelector("#all-articles");
+const searchStatus = document.querySelector(".search-status");
+
+if (articleSearch && articleList && searchStatus) {
+    const articleItems = articleList.querySelectorAll(".article-item");
+
+    function filterArticles() {
+        const query = articleSearch.value.trim().toLowerCase();
+
+        let visibleCount = 0;
+
+        articleItems.forEach(function (item) {
+            const text = item.textContent
+                .replace(/\s+/g, " ")
+                .toLowerCase();
+
+            const matches = text.includes(query);
+
+            item.hidden = !matches;
+
+            if (matches) {
+                visibleCount += 1;
+            }
+        });
+
+        if (visibleCount === 0) {
+            searchStatus.textContent =
+                "Ничего не найдено. Попробуй другое слово.";
+        } else {
+            searchStatus.textContent =
+                `Показано статей: ${visibleCount} из ${articleItems.length}`;
+        }
+    }
+
+    articleSearch.addEventListener("input", filterArticles);
+
+    filterArticles();
+}
