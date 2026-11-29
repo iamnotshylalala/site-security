@@ -51,6 +51,9 @@ body{
     color: #70528f;
 }
 
+.sidebar nav a:hover {
+    background-color: #f0edf4;
+}
 
 
 .sidebar nav a[aria-current="page"] {
@@ -59,11 +62,9 @@ body{
     font-weight: 600;
 }
 
-.sidebar nav a:hover {
-    background-color: #f0edf4;
-}
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible{
     outline: 2px solid #70528f;
     outline-offset: 3px;
 }
@@ -188,6 +189,21 @@ a:focus-visible {
 
 .site-footer p{
     margin: 0;
+}
+
+.note-button {
+    margin-top:  16px;
+    padding: 8px 12px;
+    border: 1px solid #70528f;
+    background-color: transparent;
+    color: #70528f;
+    cursor: pointer;
+    font: inherit;
+}
+
+
+.note-button:hover {
+    background-color: #ebe3f3;
 }
 
 @media (max-width: 700px){
