@@ -54,3 +54,53 @@ if (termTitle && termDescription && termButton) {
 
     showRandomTerm();
 }
+
+const themeButton = document.querySelector(".theme-button")
+const rootElement = document.documentElement;
+
+function applyTheme(theme) {
+    rootElement.dataset.theme = theme;
+
+    if (themeButton) {
+        if (theme === "dark") {
+            themeButton.textContent = "Светлая тема";
+        } else {
+            themeButton.textContent = "Тёмная тема"
+        }
+    }
+}
+
+let savedTheme = null;
+
+try {
+    savedTheme = localStorage.getItem("theme");
+} catch(error){
+    console.warn("Не удалось изменить тему.", error)
+}
+
+if (savedTheme === "dark") {
+    applyTheme("dark");
+}else{
+    applyTheme("light")
+}
+
+
+if (themeButton) {
+    themeButton.addEventListener("click", function () {
+        let nextTheme;
+
+        if (rootElement.dataset.theme === "dark") {
+            nextTheme = "light";
+        } else {
+            nextTheme = "dark";
+        }
+
+        applyTheme(nextTheme);
+
+        try {
+            localStorage.setItem("theme", nextTheme);
+        } catch (error) {
+            console.warn("Не удалось сохранить тему.", error);
+        }
+    });
+}

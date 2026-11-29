@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Как устроена домашняя сеть</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/main.js" defer></script>
+    <meta name="description" content="Разбираем, как домашние устройства соединяются через маршрутизатор, чем отличаются Wi-Fi и интернет и как данные выходят за пределы сети.">
+    <meta name="keywords" content="домашняя сеть, маршрутизатор, Wi-Fi, Ethernet, локальная сеть">
+</head>
+<body>
+    <div class="site-layout">
+        <aside class="sidebar">
+            <a href="../index.html" class="site-logo">Компьютерная безопасность</a>
+            <nav aria-label="Основная навигация">
+                <ul>
+                    <li><a href="../index.html">Главная</a></li>
+                    <li><a href="../articles.html">Все статьи</a></li>
+                </ul>
+
+                <p class="nav-label">Разделы</p>
+
+                <ul>
+                    <li>
+                        <a href="../sections/basics.html">Основы ИБ</a>
+                    </li>
+                    <li>
+                        <a href="../sections/networks.html">Сети и интернет</a>
+                    </li>
+                    <li>
+                        <a href="../sections/operating-systems.html">Операционные системы</a>
+                    </li>
+                    <li>
+                        <a href="../sections/web-security.html">Веб-безопасность</a>
+                    </li>
+                    <li>
+                        <a href="../sections/cryptography.html">Криптография</a>
+                    </li>
+                    <li>
+                        <a href="../sections/personal-security.html">Личная безопасность</a>
+                    </li>
+                </ul>
+
+                <ul class="nav-extra">
+                    <li><a href="../glossary.html">Словарь</a></li>
+                    <li><a href="../about.html">Об авторах</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="page-content">
+            <div class="page-tools">
+                <button class="theme-button" type="button">
+                    Тёмная тема
+                </button>
+            </div>
+            
+            <main class="article-page">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a href="../index.html">Главная</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="../sections/networks.html">Сети и интернет</a>
+                </nav>
+
+                <article>
+                    <header class="article-header">
+                        <span class="article-category">Сети и интернет</span>
+
+                        <h1>Как устроена домашняя сеть</h1>
+
+                        <p class="article-lead">
+                            Что связывает ноутбук, телефон и маршрутизатор
+                            и как они получают доступ к интернету.
+                        </p>
+                    </header>
+
+                    <details class="article-toc" open>
+                        <summary>В этой статье</summary>
+
+                        <ol>
+                            <li>
+                                <a href="#local-network">Что такое домашняя сеть</a>
+                            </li>
+                            <li>
+                                <a href="#router">Что делает маршрутизатор</a>
+                            </li>
+                            <li>
+                                <a href="#wifi">Wi-Fi и интернет - в чём разница</a>
+                            </li>
+                            <li>
+                                <a href="#summary">Что запомнить</a>
+                            </li>
+                        </ol>
+                    </details>
+
+                    <div class="article-body">
+                        <section id="local-network">
+                            <h2>Что такое домашняя сеть</h2>
+
+                            <p>
+                                Домашняя сеть объединяет устройства в квартире
+                                или доме. Например, ноутбук, телефон, телевизор
+                                и принтер могут быть подключены к одной локальной сети.
+                            </p>
+
+                            <p>
+                                Устройства используют сеть для обмена данными.
+                                Ноутбук может отправить документ на сетевой принтер,
+                                а телевизор - получить видео с домашнего сервера.
+                            </p>
+
+                            <aside class="article-note">
+                                <p>
+                                    Локальная сеть может работать без доступа
+                                    к интернету. Для обмена данными между домашними
+                                    устройствами подключение к провайдеру требуется
+                                    не всегда.
+                                </p>
+                            </aside>
+                        </section>
+
+                        <section id="router">
+                            <h2>Что делает маршрутизатор</h2>
+
+                            <p>
+                                Маршрутизатор передаёт пакеты между сетями.
+                                Дома он обычно связывает локальную сеть
+                                с сетью интернет-провайдера.
+                            </p>
+
+                            <p>
+                                В одном домашнем устройстве часто совмещены
+                                несколько функций:
+                            </p>
+
+                            <ul>
+                                <li>Маршрутизатор связывает разные сети.</li>
+                                <li>
+                                    Коммутатор соединяет проводные устройства
+                                    внутри локальной сети.
+                                </li>
+                                <li>
+                                    Точка доступа подключает беспроводные
+                                    устройства по Wi-Fi.
+                                </li>
+                            </ul>
+                        </section>
+
+                        <section id="wifi">
+    <h2>Wi-Fi и интернет - в чём разница</h2>
+
+    <p>
+        Wi-Fi - это технология беспроводного подключения устройств
+        к сети. Например, телефон по Wi-Fi соединяется с домашней
+        точкой доступа, встроенной в маршрутизатор. Кабель между
+        телефоном и маршрутизатором при этом не нужен.
+    </p>
+
+    <p>
+        Интернет - это глобальная сеть, объединяющая множество сетей.
+        Подключение к Wi-Fi ещё не означает, что интернет доступен:
+        если у провайдера произошёл сбой, телефон может оставаться
+        подключённым к домашней сети, но сайты открываться не будут.
+        При этом обмен данными внутри домашней сети может продолжать
+        работать.
+    </p>
+</section>
+
+<section id="summary">
+    <h2>Что запомнить</h2>
+
+    <ul>
+        <li>
+            Домашняя сеть объединяет устройства и позволяет им
+            обмениваться данными даже без доступа к интернету.
+        </li>
+        <li>
+            Маршрутизатор передаёт данные между разными сетями,
+            например между домашней сетью и сетью провайдера.
+        </li>
+        <li>
+            Wi-Fi обеспечивает беспроводное подключение к сети,
+            но сам по себе не гарантирует доступ в интернет.
+        </li>
+    </ul>
+</section>
+                    </div>
+
+                    <footer class="article-footer">
+                        <a href="../sections/networks.html" class="text-link">
+                            Все статьи раздела
+                        </a>
+                    </footer>
+                </article>
+            </main>
+
+            <footer class="site-footer">
+                <p>Злата и Анна. 2026</p>
+            </footer>
+
+        </div>
+    </div>
+</body>
+</html>
