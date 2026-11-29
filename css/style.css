@@ -536,6 +536,17 @@ input:focus-visible{
     user-select: none;
 }
 
+.online-counter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.online-counter-widget {
+    display: flex;
+    align-items: center;
+}
+
 @media (max-width: 700px){
     .site-layout{
         grid-template-columns: 1fr;
