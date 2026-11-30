@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+permalink: /articles.html
+title: "Все статьи"
+description: "Статьи о компьютерных сетях, операционных системах и защите информации."
+keywords: "статьи, компьютерная безопасность, сети, операционные системы"
+mainClass: "section-page"
+navKey: "articles"
+---
+
+<header class="page-header">
+    <h1>Все статьи</h1>
+    <p>Материалы о технологиях, угрозах и защите.</p>
+</header>
+
+<div class="article-search">
+    <label for="article-search">Поиск по статьям</label>
+
+    <input
+        type="search"
+        id="article-search"
+        placeholder="Название, описание или раздел"
+        aria-controls="all-articles"
+    >
+</div>
+
+<p class="search-status" role="status" aria-live="polite">
+    Всего статей: {{ collections.articles | length }}
+</p>
+
+<ul class="article-list" id="all-articles">
+    {% for article in collections.articles | reverse %}
+        {% include "partials/article-item.njk" %}
+    {% endfor %}
+</ul>

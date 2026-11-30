@@ -15,54 +15,15 @@ analyticsEnabled: false
 </header>
 
 <section class="latest-articles">
+    <section class="latest-articles">
     <h2>Последние статьи</h2>
 
     <ul class="article-list">
-        <li class="article-item">
-            <h3>
-                <a href="{{ '/articles/home-network.html' | url }}">
-                    Как устроена домашняя сеть?
-                </a>
-            </h3>
-
-            <p>
-                Как устройства соединяются между собой
-                и выходят в интернет.
-            </p>
-
-            <span class="article-category">Сети и интернет</span>
-        </li>
-
-        <li class="article-item">
-            <h3>
-                <a href="{{ '/articles/linux-permissions.html' | url }}">
-                    Права доступа в Linux
-                </a>
-            </h3>
-
-            <p>Кто может читать, изменять и запускать файлы.</p>
-
-            <span class="article-category">
-                Операционные системы
-            </span>
-        </li>
-
-        <li class="article-item">
-            <h3>
-                <a href="{{ '/articles/phishing.html' | url }}">
-                    Как распознать фишинг
-                </a>
-            </h3>
-
-            <p>
-                Как замечать признаки обмана в письмах,
-                сообщениях и ссылках.
-            </p>
-
-            <span class="article-category">
-                Личная безопасность
-            </span>
-        </li>
+        {% for article in collections.articles | reverse %}
+            {% if loop.index <= 3 %}
+                {% include "partials/article-item.njk" %}
+            {% endif %}
+        {% endfor %}
     </ul>
 
     <p class="section-more">
@@ -70,6 +31,7 @@ analyticsEnabled: false
             Все статьи →
         </a>
     </p>
+</section>
 </section>
 
 <aside class="margin-note" aria-labelledby="note-heading">
