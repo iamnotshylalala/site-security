@@ -1,0 +1,26 @@
+{
+    "basics": {
+        "title": "Основы ИБ",
+        "url": "/sections/basics.html"
+    },
+    "networks": {
+        "title": "Сети и интернет",
+        "url": "/sections/networks.html"
+    },
+    "operating-systems": {
+        "title": "Операционные системы",
+        "url": "/sections/operating-systems.html"
+    },
+    "web-security": {
+        "title": "Веб-безопасность",
+        "url": "/sections/web-security.html"
+    },
+    "cryptography": {
+        "title": "Криптография",
+        "url": "/sections/cryptography.html"
+    },
+    "personal-security": {
+        "title": "Личная безопасность",
+        "url": "/sections/personal-security.html"
+    }
+}

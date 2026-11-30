@@ -1,0 +1,88 @@
+---
+layout: layouts/base.njk
+permalink: /index.html
+title: "Компьютерная безопасность"
+description: "Учебный справочник о технологиях, угрозах и защите информации."
+keywords: "компьютерная безопасность, сети, Linux, защита информации"
+mainClass: "home-page"
+navKey: "home"
+analyticsEnabled: false
+---
+
+<header class="page-header">
+    <h1>Компьютерная безопасность</h1>
+    <p>Понятно о технологиях, угрозах и защите</p>
+</header>
+
+<section class="latest-articles">
+    <h2>Последние статьи</h2>
+
+    <ul class="article-list">
+        <li class="article-item">
+            <h3>
+                <a href="{{ '/articles/home-network.html' | url }}">
+                    Как устроена домашняя сеть?
+                </a>
+            </h3>
+
+            <p>
+                Как устройства соединяются между собой
+                и выходят в интернет.
+            </p>
+
+            <span class="article-category">Сети и интернет</span>
+        </li>
+
+        <li class="article-item">
+            <h3>
+                <a href="{{ '/articles/linux-permissions.html' | url }}">
+                    Права доступа в Linux
+                </a>
+            </h3>
+
+            <p>Кто может читать, изменять и запускать файлы.</p>
+
+            <span class="article-category">
+                Операционные системы
+            </span>
+        </li>
+
+        <li class="article-item">
+            <h3>
+                <a href="{{ '/articles/phishing.html' | url }}">
+                    Как распознать фишинг
+                </a>
+            </h3>
+
+            <p>
+                Как замечать признаки обмана в письмах,
+                сообщениях и ссылках.
+            </p>
+
+            <span class="article-category">
+                Личная безопасность
+            </span>
+        </li>
+    </ul>
+
+    <p class="section-more">
+        <a href="{{ '/articles.html' | url }}" class="text-link">
+            Все статьи →
+        </a>
+    </p>
+</section>
+
+<aside class="margin-note" aria-labelledby="note-heading">
+    <h2 id="note-heading" class="note-label">На полях</h2>
+
+    <p class="note-term">Принцип наименьших привилегий</p>
+
+    <p class="note-description">
+        Пользователю или программе дают только те права,
+        которые нужны для выполнения их задач.
+    </p>
+
+    <button class="note-button" type="button">
+        Другой термин
+    </button>
+</aside>

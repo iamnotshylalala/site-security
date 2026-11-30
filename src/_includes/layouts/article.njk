@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+---
+
+{% set currentCategory = categories[category] %}
+
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+    <a href="{{ '/index.html' | url }}">Главная</a>
+    <span aria-hidden="true"> / </span>
+    <a href="{{ currentCategory.url | url }}">
+        {{ currentCategory.title }}
+    </a>
+</nav>
+
+<article>
+    <header class="article-header">
+        <span class="article-category">
+            {{ currentCategory.title }}
+        </span>
+
+        <h1>{{ title }}</h1>
+
+        <p class="article-lead">{{ description }}</p>
+    </header>
+    <div class="article-body" data-no-copy>
+        {{ content | safe }}
+    </div>
+</article>
+
+<p class="section-more">
+    <a href="{{ currentCategory.url | url }}" class="text-link">
+        Все статьи раздела
+    </a>
+</p>

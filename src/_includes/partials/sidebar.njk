@@ -1,0 +1,78 @@
+<aside class="sidebar">
+    <a href="{{ '/index.html' | url }}" class="site-logo">
+        Компьютерная безопасность
+    </a>
+
+    <nav aria-label="Основная навигация">
+        <ul>
+            <li>
+                <a href="{{ '/index.html' | url }}"
+                   {% if navKey == "home" %}aria-current="page"{% endif %}>
+                    Главная
+                </a>
+            </li>
+            <li>
+                <a href="{{ '/articles.html' | url }}"
+                   {% if navKey == "articles" %}aria-current="page"{% endif %}>
+                    Все статьи
+                </a>
+            </li>
+        </ul>
+
+        <p class="nav-label">Разделы</p>
+
+        <ul>
+            <li>
+                <a href="{{ '/sections/basics.html' | url }}"
+                   {% if navKey == "basics" %}aria-current="page"{% endif %}>
+                    Основы ИБ
+                </a>
+            </li>
+            <li>
+                <a href="{{ '/sections/networks.html' | url }}"
+                   {% if navKey == "networks" %}aria-current="page"{% endif %}>
+                    Сети и интернет
+                </a>
+            </li>
+            <li>
+                <a href="{{ '/sections/operating-systems.html' | url }}"
+                   {% if navKey == "operating-systems" %}aria-current="page"{% endif %}>
+                    Операционные системы
+                </a>
+            </li>
+            <li>
+                <a href="{{ '/sections/web-security.html' | url }}"
+                   {% if navKey == "web-security" %}aria-current="page"{% endif %}>
+                    Веб-безопасность
+                </a>
+            </li>
+            <li>
+                <a href="{{ '/sections/cryptography.html' | url }}"
+                   {% if navKey == "cryptography" %}aria-current="page"{% endif %}>
+                    Криптография
+                </a>
+            </li>
+            <li>
+                <a href="{{ '/sections/personal-security.html' | url }}"
+                   {% if navKey == "personal-security" %}aria-current="page"{% endif %}>
+                    Личная безопасность
+                </a>
+            </li>
+        </ul>
+
+        <ul class="nav-extra">
+            <li>
+                <a href="{{ '/glossary.html' | url }}"
+                   {% if navKey == "glossary" %}aria-current="page"{% endif %}>
+                    Словарь
+                </a>
+            </li>
+            <li>
+                <a href="{{ '/about.html' | url }}"
+                   {% if navKey == "about" %}aria-current="page"{% endif %}>
+                    Об авторах
+                </a>
+            </li>
+        </ul>
+    </nav>
+</aside>

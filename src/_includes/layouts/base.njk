@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    <meta name="keywords" content="{{ keywords }}">
+
+    <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
+    <script src="{{ '/js/main.js' | url }}" defer></script>
+</head>
+<body>
+    {% if analyticsEnabled %}
+        {% include "partials/analytics.njk" %}
+    {% endif %}
+
+    <div class="site-layout">
+        {% include "partials/sidebar.njk" %}
+
+        <div class="page-content">
+            <div class="page-tools">
+                <button class="theme-button" type="button">
+                    Тёмная тема
+                </button>
+            </div>
+
+            <main class="{{ mainClass }}">
+                {{ content | safe }}
+            </main>
+
+            {% include "partials/footer.njk" %}
+        </div>
+    </div>
+</body>
+</html>
