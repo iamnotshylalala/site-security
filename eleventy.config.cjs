@@ -3,6 +3,12 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy("src/js");
     eleventyConfig.addPassthroughCopy("src/images");
 
+        eleventyConfig.addFilter("byCategory", function (articles, category) {
+        return (articles || []).filter(function (article) {
+            return article.data.category === category;
+        });
+    });
+    
     return {
         dir: {
             input: "src",

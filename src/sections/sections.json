@@ -1,0 +1,9 @@
+{
+    "layout": "layouts/section.njk",
+    "mainClass": "section-page",
+    "eleventyComputed": {
+        "title": "{{ categories[category].title }}",
+        "permalink": "{{ categories[category].url }}",
+        "navKey": "{{ category }}"
+    }
+}
