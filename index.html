@@ -12,6 +12,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Компьютерная безопасность</title>
+    <meta
+    name="description"
+    content="Учебный справочник по компьютерной безопасности: сети, операционные системы, защита данных и личная безопасность."
+    >
+    <meta
+        name="keywords"
+        content="компьютерная безопасность, информационная безопасность, сети, Linux, криптография, фишинг"
+    >
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 </head>
@@ -86,11 +94,17 @@
 
                     <ul class="article-list">
                     <li class="article-item">
-                        <h3>
-                            <a href="articles/home-network.html">
-                                Как устроена домашняя сеть?
-                            </a>
-                        </h3>
+                        <div class="article-item-heading">
+                            <h3>
+                                <a href="articles/home-network.html">
+                                    Как устроена домашняя сеть?
+                                </a>
+                            </h3>
+
+                            <time class="article-date" datetime="2026-11-19">
+                                19.11.2026
+                            </time>
+                        </div>
                         <p>Как устройства соединяются между собой и выходят в интернет.</p>
                         <span class="article-category">Сети и интернет</span>
                     </li>
@@ -119,51 +133,60 @@
                     <a href="articles.html" class="text-link">Все статьи...</a>
                 </p>
                 </section>
-
                 <aside class="margin-note" aria-labelledby="note-heading">
                     <h2 id="note-heading" class="note-label">На полях</h2>
 
-                    <p class="note-term">Принцип наименьших привилегий</p>
+                    <div class="note-content">
+                        <p class="note-term">Принцип наименьших привилегий</p>
 
-                     <p class="note-description">
-                      Пользователю или программе дают только те права,
-                      которые нужны для выполнения их задач.
-                    </p>
+                        <p class="note-description">
+                            Пользователю или программе дают только те права,
+                            которые нужны для выполнения их задач.
+                        </p>
+                    </div>
 
-                    <button class="note-button" type="button">Другой термин</button>
+                    <button class="note-button" type="button">
+                        Другой термин ↻
+                    </button>
                 </aside>
             </main>
 
-            <footer class="site-footer">
-                <p>Злата и Анна. 2026</p>
+        <footer class="site-footer">
+            <p class="footer-label">Статистика посещений</p>
 
-                <div class="online-counter">
-                    <span>Сейчас на сайте:</span>
-
-                    <div class="online-counter-widget">
-                        <script id="_wau1hd">var _wau = _wau || []; _wau.push(["dynamic", "wks6mmv06e", "1hd", "b4a7d6ffffff", "small"]);</script><script async src="//waust.at/d.js"></script>
-                    </div>
-                </div>
-
-                <!-- Yandex.Metrika informer -->
-                <a
-                    class="metrika-informer"
-                    href="https://metrika.yandex.ru/stat/?id=114764607&amp;from=informer"
-                    target="_blank"
-                    rel="nofollow noopener"
+            <a
+                class="metrika-informer"
+                href="https://metrika.yandex.ru/stat/?id=114764607&amp;from=informer"
+                target="_blank"
+                rel="nofollow noopener"
+            >
+                <img
+                    src="https://informer.yandex.ru/informer/114764607/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
+                    width="88"
+                    height="31"
+                    alt="Яндекс Метрика: статистика посещений"
+                    title="Данные за сегодня: просмотры, визиты и посетители"
                 >
-                    <img
-                        src="https://informer.yandex.ru/informer/114764607/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
-                        width="88"
-                        height="31"
-                        alt="Яндекс Метрика: статистика посещений"
-                        title="Данные за сегодня: просмотры, визиты и посетители"
-                    >
-                </a>
-                <!-- /Yandex.Metrika informer -->
+            </a>
 
-            </footer>
+            <div class="online-counter">
+                <span>Сейчас на сайте:</span>
 
+                <div class="online-counter-widget">
+                    <script id="_wau1hd">
+                        var _wau = _wau || [];
+                        _wau.push([
+                            "dynamic",
+                            "wks6mmv06e",
+                            "1hd",
+                            "b4a7d6ffffff",
+                            "small"
+                        ]);
+                    </script>
+                    <script async src="https://waust.at/d.js"></script>
+                </div>
+            </div>
+        </footer>
         </div>
     </div>
 </body>
