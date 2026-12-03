@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Как распознать фишинг</title>
+
+    <meta
+        name="description"
+        content="Как распознавать фишинговые сообщения, проверять подозрительные просьбы и защищать свои данные."
+    >
+    <meta
+        name="keywords"
+        content="фишинг, личная безопасность, мошенничество, защита аккаунтов"
+    >
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/main.js" defer></script>
+
+    <!-- Google tag -->
+    <script
+        async
+        src="https://www.googletagmanager.com/gtm.js?id=GTM-WQWCMHCT"
+    ></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+        <!-- Yandex.Metrika counter -->
+    <script>
+        (function(m,e,t,r,i,k,a){
+            m[i] = m[i] || function(){
+                (m[i].a = m[i].a || []).push(arguments);
+            };
+
+            m[i].l = 1 * new Date();
+
+            for (var j = 0; j < document.scripts.length; j++) {
+                if (document.scripts[j].src === r) {
+                    return;
+                }
+            }
+
+            k = e.createElement(t);
+            a = e.getElementsByTagName(t)[0];
+            k.async = 1;
+            k.src = r;
+            a.parentNode.insertBefore(k, a);
+        })(
+            window,
+            document,
+            'script',
+            'https://mc.yandex.ru/metrika/tag.js?id=114764607',
+            'ym'
+        );
+
+        ym(114764607, 'init', {
+            ssr: true,
+            webvisor: true,
+            clickmap: true,
+            ecommerce: "dataLayer",
+            referrer: document.referrer,
+            url: location.href,
+            accurateTrackBounce: true,
+            trackLinks: true
+        });
+    </script>
+
+    <noscript>
+        <div>
+            <img
+                src="https://mc.yandex.ru/watch/114764607"
+                style="position:absolute; left:-9999px;"
+                alt=""
+            >
+        </div>
+    </noscript>
+    <!-- /Yandex.Metrika counter -->
+    <div class="site-layout">
+        <aside class="sidebar">
+            <a href="../index.html" class="site-logo">Компьютерная безопасность</a>
+            <nav aria-label="Основная навигация">
+                <ul>
+                    <li><a href="../index.html">Главная</a></li>
+                    <li><a href="../articles.html">Все статьи</a></li>
+                </ul>
+
+                <p class="nav-label">Разделы</p>
+
+                <ul>
+                    <li>
+                        <a href="../sections/basics.html">Основы ИБ</a>
+                    </li>
+                    <li>
+                        <a href="../sections/networks.html">Сети и интернет</a>
+                    </li>
+                    <li>
+                        <a href="../sections/operating-systems.html">Операционные системы</a>
+                    </li>
+                    <li>
+                        <a href="../sections/web-security.html">Веб-безопасность</a>
+                    </li>
+                    <li>
+                        <a href="../sections/cryptography.html">Криптография</a>
+                    </li>
+                    <li>
+                        <a href="../sections/personal-security.html">Личная безопасность</a>
+                    </li>
+                </ul>
+
+                <ul class="nav-extra">
+                    <li><a href="../glossary.html">Словарь</a></li>
+                    <li><a href="../about.html">Об авторах</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="page-content">
+            <div class="page-tools">
+                <button class="theme-button" type="button">
+                    Тёмная тема
+                </button>
+            </div>
+            <main class="article-page">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a href="../index.html">Главная</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="../sections/personal-security.html">
+                        Личная безопасность
+                    </a>
+                </nav>
+
+                <article>
+                    <header class="article-header">
+                        <span class="article-category">Личная безопасность</span>
+
+                        <h1>Как распознать фишинг</h1>
+
+                        <p class="article-lead">
+                            Как замечать признаки обмана в сообщениях
+                            и проверять просьбы перед тем, как действовать.
+                        </p>
+                    </header>
+
+                    <details class="article-toc" open>
+                        <summary>В этой статье</summary>
+
+                        <ol>
+                            <li>
+                                <a href="#definition">Что такое фишинг</a>
+                            </li>
+                            <li>
+                                <a href="#signs">Что должно насторожить</a>
+                            </li>
+                            <li>
+                                <a href="#check">Как проверить сообщение</a>
+                            </li>
+                            <li>
+                                <a href="#summary">Что запомнить</a>
+                            </li>
+                        </ol>
+                    </details>
+
+                    <div class="article-body" data-no-copy>
+                        <section id="definition">
+                            <h2>Что такое фишинг</h2>
+
+                            <p>
+                                Фишинг — это обман, при котором злоумышленник
+                                выдаёт себя за знакомого человека или организацию.
+                                Его цель — заставить получателя раскрыть данные,
+                                перейти на поддельный сайт или открыть опасное вложение.
+                            </p>
+
+                            <p>
+                                Например, письмо якобы от службы поддержки
+                                может сообщать о блокировке аккаунта и предлагать
+                                срочно подтвердить пароль по ссылке.
+                            </p>
+                        </section>
+
+                        <section id="signs">
+                            <h2>Что должно насторожить</h2>
+
+                            <ul>
+                                <li>
+                                    <strong>Давление и спешка.</strong>
+                                    От тебя требуют немедленного действия
+                                    и угрожают неприятными последствиями.
+                                </li>
+                                <li>
+                                    <strong>Неожиданная просьба раскрыть данные.</strong>
+                                    Сообщение требует пароль или другую
+                                    конфиденциальную информацию.
+                                </li>
+                                <li>
+                                    <strong>Несоответствие адресов.</strong>
+                                    Адрес отправителя или ссылки отличается
+                                    от адреса организации, за которую его выдают.
+                                </li>
+                                <li>
+                                    <strong>Неожиданное вложение.</strong>
+                                    Тебе предлагают открыть документ,
+                                    который ты не запрашивала.
+                                </li>
+                                <li>
+                                    <strong>Слишком заманчивое предложение.</strong>
+                                    Обещают подарок или выигрыш без понятной причины.
+                                </li>
+                            </ul>
+
+                            <aside class="article-note">
+                                <p>
+                                    Логотип и знакомое название не доказывают
+                                    подлинность письма: их можно скопировать.
+                                </p>
+                            </aside>
+                        </section>
+
+                        <section id="check">
+                            <h2>Как проверить сообщение</h2>
+
+                            <p>
+                                Не переходи по подозрительной ссылке и не открывай
+                                вложение. Открой привычное приложение сервиса
+                                или его сайт по заранее известному адресу.
+                                Проверь, есть ли там такое же уведомление.
+                            </p>
+
+                            <p>
+                                Если нужно уточнить просьбу, свяжись с организацией
+                                по известным контактам. Не используй для проверки
+                                номер телефона из подозрительного сообщения.
+                            </p>
+
+                            <p>
+                                Если сообщение оказалось фишинговым, используй
+                                функцию жалобы в почтовом сервисе или мессенджере,
+                                затем удали его.
+                            </p>
+                        </section>
+
+                        <section id="summary">
+                            <h2>Что запомнить</h2>
+
+                            <ul>
+                                <li>
+                                    Фишинг использует доверие, страх и спешку.
+                                </li>
+                                <li>
+                                    Подозрительную просьбу проверяют
+                                    через известный сайт или контакт.
+                                </li>
+                                <li>
+                                    Неожиданные ссылки и вложения
+                                    не стоит открывать без проверки.
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <footer class="article-footer">
+                        <p>
+                            Источник:
+                            <a
+                                href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams"
+                                class="text-link"
+                            >
+                                рекомендации FTC по распознаванию фишинга
+                            </a>.
+                        </p>
+
+                        <a
+                            href="../sections/personal-security.html"
+                            class="text-link"
+                        >
+                            Все статьи раздела
+                        </a>
+                    </footer>
+                </article>
+            </main>
+
+            <footer class="site-footer">
+                <p class="footer-label">Статистика посещений</p>
+
+                <a
+                    class="metrika-informer"
+                    href="https://metrika.yandex.ru/stat/?id=114764607&amp;from=informer"
+                    target="_blank"
+                    rel="nofollow noopener"
+                >
+                    <img
+                        src="https://informer.yandex.ru/informer/114764607/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
+                        width="88"
+                        height="31"
+                        alt="Яндекс Метрика: статистика посещений"
+                        title="Данные за сегодня: просмотры, визиты и посетители"
+                    >
+                </a>
+
+                <div class="online-counter">
+                    <span>Сейчас на сайте:</span>
+
+                    <div class="online-counter-widget">
+                        <script id="_wau1hd">
+                            var _wau = _wau || [];
+                            _wau.push([
+                                "dynamic",
+                                "wks6mmv06e",
+                                "1hd",
+                                "b4a7d6ffffff",
+                                "small"
+                            ]);
+                        </script>
+                        <script async src="https://waust.at/d.js"></script>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
