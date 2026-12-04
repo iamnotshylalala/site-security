@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Симметричное и асимметричное шифрование</title>
+    <meta
+        name="description"
+        content="Чем отличаются симметричное и асимметричное шифрование, какие ключи используются и почему важно защищать секретные ключи."
+    >
+    <meta
+        name="keywords"
+        content="криптография, шифрование, симметричный ключ, открытый ключ, закрытый ключ"
+    >
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/main.js" defer></script>
+        <!-- Google tag -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WQWCMHCT"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    </script>
+</head>
+<body>
+        <!-- Yandex.Metrika counter -->
+    <script>
+        (function(m,e,t,r,i,k,a){
+            m[i] = m[i] || function(){
+                (m[i].a = m[i].a || []).push(arguments);
+            };
+
+            m[i].l = 1 * new Date();
+
+            for (var j = 0; j < document.scripts.length; j++) {
+                if (document.scripts[j].src === r) {
+                    return;
+                }
+            }
+
+            k = e.createElement(t);
+            a = e.getElementsByTagName(t)[0];
+            k.async = 1;
+            k.src = r;
+            a.parentNode.insertBefore(k, a);
+        })(
+            window,
+            document,
+            'script',
+            'https://mc.yandex.ru/metrika/tag.js?id=114764607',
+            'ym'
+        );
+
+        ym(114764607, 'init', {
+            ssr: true,
+            webvisor: true,
+            clickmap: true,
+            ecommerce: "dataLayer",
+            referrer: document.referrer,
+            url: location.href,
+            accurateTrackBounce: true,
+            trackLinks: true
+        });
+    </script>
+
+    <noscript>
+        <div>
+            <img
+                src="https://mc.yandex.ru/watch/114764607"
+                style="position:absolute; left:-9999px;"
+                alt=""
+            >
+        </div>
+    </noscript>
+    <!-- /Yandex.Metrika counter -->
+
+    <div class="site-layout">
+        <aside class="sidebar">
+            <a href="../index.html" class="site-logo">Компьютерная безопасность</a>
+            <nav aria-label="Основная навигация">
+                <ul>
+                    <li><a href="../index.html">Главная</a></li>
+                    <li><a href="../articles.html">Все статьи</a></li>
+                </ul>
+
+                <p class="nav-label">Разделы</p>
+
+                <ul>
+                    <li>
+                        <a href="../sections/basics.html">Основы ИБ</a>
+                    </li>
+                    <li>
+                        <a href="../sections/networks.html" >Сети и интернет</a>
+                    </li>
+                    <li>
+                        <a href="../sections/operating-systems.html">Операционные системы</a>
+                    </li>
+                    <li>
+                        <a href="../sections/web-security.html">Веб-безопасность</a>
+                    </li>
+                    <li>
+                        <a href="../sections/cryptography.html">Криптография</a>
+                    </li>
+                    <li>
+                        <a href="../sections/personal-security.html">Личная безопасность</a>
+                    </li>
+                </ul>
+
+                <ul class="nav-extra">
+                    <li><a href="../glossary.html">Словарь</a></li>
+                    <li><a href="../about.html">Об авторах</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="page-content">
+            <div class="page-tools">
+                <button class="theme-button" type="button">
+                    Тёмная тема
+                </button>
+            </div>
+            <main class="article-page">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a href="../index.html">Главная</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="../sections/cryptography.html">Криптография</a>
+                </nav>
+
+                <article>
+                    <header class="article-header">
+                        <span class="article-category">Криптография</span>
+                        <h1>Симметричное и асимметричное шифрование</h1>
+                        <p class="article-lead">
+                            Чем отличаются два подхода к шифрованию
+                            и какую роль в них играют ключи.
+                        </p>
+                    </header>
+
+                    <details class="article-toc" open>
+                        <summary>В этой статье</summary>
+                        <ol>
+                            <li><a href="#purpose">Зачем нужно шифрование</a></li>
+                            <li><a href="#symmetric">Симметричное шифрование</a></li>
+                            <li><a href="#asymmetric">Асимметричное шифрование</a></li>
+                            <li><a href="#summary">Что запомнить</a></li>
+                        </ol>
+                    </details>
+
+                    <div class="article-body" data-no-copy>
+                        <section id="purpose">
+                            <h2>Зачем нужно шифрование</h2>
+                            <p>
+                                Шифрование преобразует исходные данные
+                                в шифротекст. Получить исходное содержимое
+                                позволяет расшифрование с подходящим ключом.
+                            </p>
+                            <p>
+                                Ключ — это параметр криптографического алгоритма.
+                                Надёжность защиты зависит не только от алгоритма,
+                                но и от правильного использования и хранения ключей.
+                            </p>
+                        </section>
+
+                        <section id="symmetric">
+                            <h2>Симметричное шифрование</h2>
+                            <p>
+                                В симметричном шифровании для зашифрования
+                                и расшифрования используется один и тот же
+                                секретный ключ.
+                            </p>
+                            <p>
+                                Например, отправитель шифрует сообщение,
+                                а получатель расшифровывает его тем же ключом.
+                                Обе стороны должны сохранить ключ в секрете.
+                            </p>
+                            <ul>
+                                <li>Ключ не должен быть общедоступным.</li>
+                                <li>
+                                    Сторонам необходимо безопасно получить
+                                    общий ключ.
+                                </li>
+                                <li>
+                                    Пример симметричного алгоритма — AES.
+                                </li>
+                            </ul>
+                        </section>
+
+                        <section id="asymmetric">
+                            <h2>Асимметричное шифрование</h2>
+                            <p>
+                                Здесь используется пара связанных ключей:
+                                открытый и закрытый.
+                                Открытый ключ можно распространять,
+                                а закрытый необходимо хранить в секрете.
+                            </p>
+                            <p>
+                                При шифровании для получателя отправитель
+                                использует открытый ключ получателя.
+                                Расшифровать сообщение позволяет
+                                соответствующий закрытый ключ.
+                            </p>
+                            <aside class="article-note">
+                                <p>
+                                    Нужно убедиться, что открытый ключ
+                                    действительно принадлежит получателю.
+                                    Иначе вместо него можно использовать
+                                    ключ злоумышленника.
+                                </p>
+                            </aside>
+                            <p>
+                                Асимметричная криптография также применяется
+                                для цифровой подписи. Создание и проверка подписи —
+                                отдельные операции, которые не следует путать
+                                с шифрованием и расшифрованием.
+                            </p>
+                        </section>
+
+                        <section id="summary">
+                            <h2>Что запомнить</h2>
+                            <ul>
+                                <li>
+                                    Симметричное шифрование использует
+                                    общий секретный ключ.
+                                </li>
+                                <li>
+                                    Асимметричное шифрование использует
+                                    открытый и закрытый ключи.
+                                </li>
+                                <li>
+                                    Секретные ключи нужно защищать,
+                                    а принадлежность открытых — проверять.
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <footer class="article-footer">
+                        <p>
+                            Источники:
+                            <a
+                                href="https://csrc.nist.gov/glossary/term/symmetric_key"
+                                class="text-link"
+                            >NIST: симметричный ключ</a>,
+                            <a
+                                href="https://csrc.nist.gov/glossary/term/assymetric_key"
+                                class="text-link"
+                            >NIST: асимметричные ключи</a>.
+                        </p>
+                        <a href="../sections/cryptography.html" class="text-link">
+                            Все статьи раздела →
+                        </a>
+                    </footer>
+                </article>
+            </main>
+           
+            <footer class="site-footer">
+                <p class="footer-label">Статистика посещений</p>
+
+                <a
+                    class="metrika-informer"
+                    href="https://metrika.yandex.ru/stat/?id=114764607&amp;from=informer"
+                    target="_blank"
+                    rel="nofollow noopener"
+                >
+                    <img
+                        src="https://informer.yandex.ru/informer/114764607/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
+                        width="88"
+                        height="31"
+                        alt="Яндекс Метрика: статистика посещений"
+                        title="Данные за сегодня: просмотры, визиты и посетители"
+                    >
+                </a>
+
+                <div class="online-counter">
+                    <span>Сейчас на сайте:</span>
+
+                    <div class="online-counter-widget">
+                        <script id="_wau1hd">
+                            var _wau = _wau || [];
+                            _wau.push([
+                                "dynamic",
+                                "wks6mmv06e",
+                                "1hd",
+                                "b4a7d6ffffff",
+                                "small"
+                            ]);
+                        </script>
+                        <script async src="https://waust.at/d.js"></script>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+</body>
+</html>

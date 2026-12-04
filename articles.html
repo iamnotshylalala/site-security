@@ -1,236 +1,266 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Все статьи</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css" />
     <script src="js/main.js" defer></script>
     <meta
-    name="description"
-    content="Учебные статьи о компьютерной безопасности, сетях, операционных системах и защите данных."
-    >
+      name="description"
+      content="Учебные статьи о компьютерной безопасности, сетях, операционных системах и защите данных."
+    />
     <meta
-        name="keywords"
-        content="компьютерная безопасность, статьи, сети, Linux, защита данных"
-    >
-        <!-- Google tag -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WQWCMHCT"></script>
+      name="keywords"
+      content="компьютерная безопасность, статьи, сети, Linux, защита данных"
+    />
+    <!-- Google tag -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-WQWCMHCT"
+    ></script>
     <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
     </script>
-</head>
-<body>
-        <!-- Yandex.Metrika counter -->
+  </head>
+  <body>
+    <!-- Yandex.Metrika counter -->
     <script>
-        (function(m,e,t,r,i,k,a){
-            m[i] = m[i] || function(){
-                (m[i].a = m[i].a || []).push(arguments);
-            };
+      (function (m, e, t, r, i, k, a) {
+        m[i] =
+          m[i] ||
+          function () {
+            (m[i].a = m[i].a || []).push(arguments);
+          };
 
-            m[i].l = 1 * new Date();
+        m[i].l = 1 * new Date();
 
-            for (var j = 0; j < document.scripts.length; j++) {
-                if (document.scripts[j].src === r) {
-                    return;
-                }
-            }
+        for (var j = 0; j < document.scripts.length; j++) {
+          if (document.scripts[j].src === r) {
+            return;
+          }
+        }
 
-            k = e.createElement(t);
-            a = e.getElementsByTagName(t)[0];
-            k.async = 1;
-            k.src = r;
-            a.parentNode.insertBefore(k, a);
-        })(
-            window,
-            document,
-            'script',
-            'https://mc.yandex.ru/metrika/tag.js?id=114764607',
-            'ym'
-        );
+        k = e.createElement(t);
+        a = e.getElementsByTagName(t)[0];
+        k.async = 1;
+        k.src = r;
+        a.parentNode.insertBefore(k, a);
+      })(
+        window,
+        document,
+        "script",
+        "https://mc.yandex.ru/metrika/tag.js?id=114764607",
+        "ym",
+      );
 
-        ym(114764607, 'init', {
-            ssr: true,
-            webvisor: true,
-            clickmap: true,
-            ecommerce: "dataLayer",
-            referrer: document.referrer,
-            url: location.href,
-            accurateTrackBounce: true,
-            trackLinks: true
-        });
+      ym(114764607, "init", {
+        ssr: true,
+        webvisor: true,
+        clickmap: true,
+        ecommerce: "dataLayer",
+        referrer: document.referrer,
+        url: location.href,
+        accurateTrackBounce: true,
+        trackLinks: true,
+      });
     </script>
 
     <noscript>
-        <div>
-            <img
-                src="https://mc.yandex.ru/watch/114764607"
-                style="position:absolute; left:-9999px;"
-                alt=""
-            >
-        </div>
+      <div>
+        <img
+          src="https://mc.yandex.ru/watch/114764607"
+          style="position: absolute; left: -9999px"
+          alt=""
+        />
+      </div>
     </noscript>
     <!-- /Yandex.Metrika counter -->
 
     <div class="site-layout">
-        <aside class="sidebar">
-            <a href="index.html" class="site-logo">Компьютерная безопасность</a>
-            <nav aria-label="Основная навигация">
-                <ul>
-                    <li><a href="index.html">Главная</a></li>
-                    <li><a href="articles.html" aria-current="page">Все статьи</a></li>
-                </ul>
+      <aside class="sidebar">
+        <a href="index.html" class="site-logo">Компьютерная безопасность</a>
+        <nav aria-label="Основная навигация">
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="articles.html" aria-current="page">Все статьи</a></li>
+          </ul>
 
-                <p class="nav-label">Разделы</p>
+          <p class="nav-label">Разделы</p>
 
-                <ul>
-                    <li>
-                        <a href="sections/basics.html">Основы ИБ</a>
-                    </li>
-                    <li>
-                        <a href="sections/networks.html">Сети и интернет</a>
-                    </li>
-                    <li>
-                        <a href="sections/operating-systems.html">Операционные системы</a>
-                    </li>
-                    <li>
-                        <a href="sections/web-security.html">Веб-безопасность</a>
-                    </li>
-                    <li>
-                        <a href="sections/cryptography.html">Криптография</a>
-                    </li>
-                    <li>
-                        <a href="sections/personal-security.html">Личная безопасность</a>
-                    </li>
-                </ul>
+          <ul>
+            <li>
+              <a href="sections/basics.html">Основы ИБ</a>
+            </li>
+            <li>
+              <a href="sections/networks.html">Сети и интернет</a>
+            </li>
+            <li>
+              <a href="sections/operating-systems.html">Операционные системы</a>
+            </li>
+            <li>
+              <a href="sections/web-security.html">Веб-безопасность</a>
+            </li>
+            <li>
+              <a href="sections/cryptography.html">Криптография</a>
+            </li>
+            <li>
+              <a href="sections/personal-security.html">Личная безопасность</a>
+            </li>
+          </ul>
 
-                <ul class="nav-extra">
-                    <li><a href="glossary.html">Словарь</a></li>
-                    <li><a href="about.html">Об авторах</a></li>
-                </ul>
-            </nav>
-        </aside>
+          <ul class="nav-extra">
+            <li><a href="glossary.html">Словарь</a></li>
+            <li><a href="about.html">Об авторах</a></li>
+          </ul>
+        </nav>
+      </aside>
 
-        <div class="page-content">
-            <div class="page-tools">
-                <button class="theme-button" type="button">
-                    Тёмная тема
-                </button>
-            </div>
-
-            <main class="section-page">
-                <header class="page-header">
-                    <h1>Все статьи</h1>
-                    <p>Материалы о технологиях, угрозах и защите.</p>
-                </header>
-
-                <div class="article-search">
-                    <label for="article-search">Поиск по статьям</label>
-
-                    <input
-                        type="search"
-                        id="article-search"
-                        placeholder="Например, сеть или Linux"
-                        aria-controls="all-articles"
-                    >
-                </div>
-
-                <p class="search-status" role="status"></p>
-
-                <section aria-labelledby="articles-heading">
-                    <h2 id="articles-heading">Материалы</h2>
-
-                    <ul class="article-list" id="all-articles">
-                        <li class="article-item">
-                            <h3>
-                                <a href="articles/home-network.html">
-                                    Как устроена домашняя сеть
-                                </a>
-                            </h3>
-
-                            <p>
-                                Как устройства соединяются между собой
-                                и выходят в интернет.
-                            </p>
-
-                            <span class="article-category">Сети и интернет</span>
-                        </li>
-
-                        <li class="article-item">
-                            <h3>
-                                <a href="articles/linux-permissions.html">
-                                    Права доступа в Linux
-                                </a>
-                            </h3>
-
-                            <p>
-                                Кто может читать, изменять и запускать файлы.
-                            </p>
-
-                            <span class="article-category">
-                                Операционные системы
-                            </span>
-                        </li>
-
-                        <li class="article-item">
-                            <h3>
-                                <a href="articles/phishing.html">
-                                    Как распознать фишинг
-                                </a>
-                            </h3>
-
-                            <p>
-                                Как замечать признаки обмана в письмах,
-                                сообщениях и ссылках.
-                            </p>
-
-                            <span class="article-category">
-                                Личная безопасность
-                            </span>
-                        </li>
-                    </ul>
-                </section>
-            </main>
-            <footer class="site-footer">
-                <p class="footer-label">Статистика посещений</p>
-
-                <a
-                    class="metrika-informer"
-                    href="https://metrika.yandex.ru/stat/?id=114764607&amp;from=informer"
-                    target="_blank"
-                    rel="nofollow noopener"
-                >
-                    <img
-                        src="https://informer.yandex.ru/informer/114764607/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
-                        width="88"
-                        height="31"
-                        alt="Яндекс Метрика: статистика посещений"
-                        title="Данные за сегодня: просмотры, визиты и посетители"
-                    >
-                </a>
-
-                <div class="online-counter">
-                    <span>Сейчас на сайте:</span>
-
-                    <div class="online-counter-widget">
-                        <script id="_wau1hd">
-                            var _wau = _wau || [];
-                            _wau.push([
-                                "dynamic",
-                                "wks6mmv06e",
-                                "1hd",
-                                "b4a7d6ffffff",
-                                "small"
-                            ]);
-                        </script>
-                        <script async src="https://waust.at/d.js"></script>
-                    </div>
-                </div>
-            </footer>
-
+      <div class="page-content">
+        <div class="page-tools">
+          <button class="theme-button" type="button">Тёмная тема</button>
         </div>
+
+        <main class="section-page">
+          <header class="page-header">
+            <h1>Все статьи</h1>
+            <p>Материалы о технологиях, угрозах и защите.</p>
+          </header>
+
+          <div class="article-search">
+            <label for="article-search">Поиск по статьям</label>
+
+            <input
+              type="search"
+              id="article-search"
+              placeholder="Например, сеть или Linux"
+              aria-controls="all-articles"
+            />
+          </div>
+
+          <p class="search-status" role="status"></p>
+
+          <section aria-labelledby="articles-heading">
+            <h2 id="articles-heading">Материалы</h2>
+
+            <ul class="article-list" id="all-articles">
+              <li class="article-item">
+                <h3>
+                  <a href="articles/home-network.html">
+                    Как устроена домашняя сеть
+                  </a>
+                </h3>
+
+                <p>
+                  Как устройства соединяются между собой и выходят в интернет.
+                </p>
+
+                <span class="article-category">Сети и интернет</span>
+              </li>
+
+              <li class="article-item">
+                <h3>
+                  <a href="articles/linux-permissions.html">
+                    Права доступа в Linux
+                  </a>
+                </h3>
+
+                <p>Кто может читать, изменять и запускать файлы.</p>
+
+                <span class="article-category"> Операционные системы </span>
+              </li>
+
+              <li class="article-item">
+                <h3>
+                  <a href="articles/phishing.html"> Как распознать фишинг </a>
+                </h3>
+
+                <p>
+                  Как замечать признаки обмана в письмах, сообщениях и ссылках.
+                </p>
+
+                <span class="article-category"> Личная безопасность </span>
+              </li>
+              <li class="article-item">
+                <h3>
+                  <a href="articles/least-privilege.html">
+                    Принцип наименьших привилегий
+                  </a>
+                </h3>
+                <p>
+                  Почему пользователям и программам нужны только необходимые
+                  права.
+                </p>
+                <span class="article-category">Основы ИБ</span>
+              </li>
+
+              <li class="article-item">
+                <h3>
+                  <a href="articles/https.html"> Что защищает HTTPS </a>
+                </h3>
+                <p>
+                  Как TLS защищает соединение и почему HTTPS не гарантирует
+                  честность сайта.
+                </p>
+                <span class="article-category">Веб-безопасность</span>
+              </li>
+
+              <li class="article-item">
+                <h3>
+                  <a href="articles/encryption.html">
+                    Симметричное и асимметричное шифрование
+                  </a>
+                </h3>
+                <p>
+                  Чем отличаются общий секретный ключ и пара открытого и
+                  закрытого ключей.
+                </p>
+                <span class="article-category">Криптография</span>
+              </li>
+            </ul>
+          </section>
+        </main>
+        <footer class="site-footer">
+          <p class="footer-label">Статистика посещений</p>
+
+          <a
+            class="metrika-informer"
+            href="https://metrika.yandex.ru/stat/?id=114764607&amp;from=informer"
+            target="_blank"
+            rel="nofollow noopener"
+          >
+            <img
+              src="https://informer.yandex.ru/informer/114764607/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
+              width="88"
+              height="31"
+              alt="Яндекс Метрика: статистика посещений"
+              title="Данные за сегодня: просмотры, визиты и посетители"
+            />
+          </a>
+
+          <div class="online-counter">
+            <span>Сейчас на сайте:</span>
+
+            <div class="online-counter-widget">
+              <script id="_wau1hd">
+                var _wau = _wau || [];
+                _wau.push([
+                  "dynamic",
+                  "wks6mmv06e",
+                  "1hd",
+                  "b4a7d6ffffff",
+                  "small",
+                ]);
+              </script>
+              <script async src="https://waust.at/d.js"></script>
+            </div>
+          </div>
+        </footer>
+      </div>
     </div>
-</body>
+  </body>
 </html>

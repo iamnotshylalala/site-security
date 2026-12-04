@@ -1,396 +1,366 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Права доступа в Linux</title>
 
     <meta
-    name="description"
-    content="Как устроены права доступа в Linux: владелец, группа, чтение, запись и выполнение. Примеры команд ls и chmod."
-    >
+      name="description"
+      content="Как устроены права доступа в Linux: владелец, группа, чтение, запись и выполнение. Примеры команд ls и chmod."
+    />
     <meta
-        name="keywords"
-        content="Linux, права доступа, chmod, ls, rwx, безопасность файлов"
-    >
+      name="keywords"
+      content="Linux, права доступа, chmod, ls, rwx, безопасность файлов"
+    />
 
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css" />
     <script src="../js/main.js" defer></script>
 
     <!-- Google tag -->
     <script
-        async
-        src="https://www.googletagmanager.com/gtm.js?id=GTM-WQWCMHCT"
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-WQWCMHCT"
     ></script>
     <script>
-        window.dataLayer = window.dataLayer || [];
+      window.dataLayer = window.dataLayer || [];
 
-        function gtag() {
-            dataLayer.push(arguments);
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+
+      gtag("js", new Date());
+    </script>
+  </head>
+  <body>
+    <!-- Yandex.Metrika counter -->
+    <script>
+      (function (m, e, t, r, i, k, a) {
+        m[i] =
+          m[i] ||
+          function () {
+            (m[i].a = m[i].a || []).push(arguments);
+          };
+
+        m[i].l = 1 * new Date();
+
+        for (var j = 0; j < document.scripts.length; j++) {
+          if (document.scripts[j].src === r) {
+            return;
+          }
         }
 
-        gtag('js', new Date());
-    </script>
-</head>
-<body>
-        <!-- Yandex.Metrika counter -->
-    <script>
-        (function(m,e,t,r,i,k,a){
-            m[i] = m[i] || function(){
-                (m[i].a = m[i].a || []).push(arguments);
-            };
+        k = e.createElement(t);
+        a = e.getElementsByTagName(t)[0];
+        k.async = 1;
+        k.src = r;
+        a.parentNode.insertBefore(k, a);
+      })(
+        window,
+        document,
+        "script",
+        "https://mc.yandex.ru/metrika/tag.js?id=114764607",
+        "ym",
+      );
 
-            m[i].l = 1 * new Date();
-
-            for (var j = 0; j < document.scripts.length; j++) {
-                if (document.scripts[j].src === r) {
-                    return;
-                }
-            }
-
-            k = e.createElement(t);
-            a = e.getElementsByTagName(t)[0];
-            k.async = 1;
-            k.src = r;
-            a.parentNode.insertBefore(k, a);
-        })(
-            window,
-            document,
-            'script',
-            'https://mc.yandex.ru/metrika/tag.js?id=114764607',
-            'ym'
-        );
-
-        ym(114764607, 'init', {
-            ssr: true,
-            webvisor: true,
-            clickmap: true,
-            ecommerce: "dataLayer",
-            referrer: document.referrer,
-            url: location.href,
-            accurateTrackBounce: true,
-            trackLinks: true
-        });
+      ym(114764607, "init", {
+        ssr: true,
+        webvisor: true,
+        clickmap: true,
+        ecommerce: "dataLayer",
+        referrer: document.referrer,
+        url: location.href,
+        accurateTrackBounce: true,
+        trackLinks: true,
+      });
     </script>
 
     <noscript>
-        <div>
-            <img
-                src="https://mc.yandex.ru/watch/114764607"
-                style="position:absolute; left:-9999px;"
-                alt=""
-            >
-        </div>
+      <div>
+        <img
+          src="https://mc.yandex.ru/watch/114764607"
+          style="position: absolute; left: -9999px"
+          alt=""
+        />
+      </div>
     </noscript>
     <!-- /Yandex.Metrika counter -->
     <div class="site-layout">
-        <aside class="sidebar">
-            <a href="../index.html" class="site-logo">Компьютерная безопасность</a>
-            <nav aria-label="Основная навигация">
-                <ul>
-                    <li><a href="../index.html">Главная</a></li>
-                    <li><a href="../articles.html">Все статьи</a></li>
-                </ul>
+      <aside class="sidebar">
+        <a href="../index.html" class="site-logo">Компьютерная безопасность</a>
+        <nav aria-label="Основная навигация">
+          <ul>
+            <li><a href="../index.html">Главная</a></li>
+            <li><a href="../articles.html">Все статьи</a></li>
+          </ul>
 
-                <p class="nav-label">Разделы</p>
+          <p class="nav-label">Разделы</p>
 
-                <ul>
-                    <li>
-                        <a href="../sections/basics.html">Основы ИБ</a>
-                    </li>
-                    <li>
-                        <a href="../sections/networks.html">Сети и интернет</a>
-                    </li>
-                    <li>
-                        <a href="../sections/operating-systems.html">Операционные системы</a>
-                    </li>
-                    <li>
-                        <a href="../sections/web-security.html">Веб-безопасность</a>
-                    </li>
-                    <li>
-                        <a href="../sections/cryptography.html">Криптография</a>
-                    </li>
-                    <li>
-                        <a href="../sections/personal-security.html">Личная безопасность</a>
-                    </li>
-                </ul>
+          <ul>
+            <li>
+              <a href="../sections/basics.html">Основы ИБ</a>
+            </li>
+            <li>
+              <a href="../sections/networks.html">Сети и интернет</a>
+            </li>
+            <li>
+              <a href="../sections/operating-systems.html"
+                >Операционные системы</a
+              >
+            </li>
+            <li>
+              <a href="../sections/web-security.html">Веб-безопасность</a>
+            </li>
+            <li>
+              <a href="../sections/cryptography.html">Криптография</a>
+            </li>
+            <li>
+              <a href="../sections/personal-security.html"
+                >Личная безопасность</a
+              >
+            </li>
+          </ul>
 
-                <ul class="nav-extra">
-                    <li><a href="../glossary.html">Словарь</a></li>
-                    <li><a href="../about.html">Об авторах</a></li>
-                </ul>
-            </nav>
-        </aside>
+          <ul class="nav-extra">
+            <li><a href="../glossary.html">Словарь</a></li>
+            <li><a href="../about.html">Об авторах</a></li>
+          </ul>
+        </nav>
+      </aside>
 
-        <div class="page-content">
-            <div class="page-tools">
-                <button class="theme-button" type="button">
-                    Тёмная тема
-                </button>
-            </div>
-            <main class="article-page">
-                <nav class="breadcrumbs" aria-label="Хлебные крошки">
-                    <a href="../index.html">Главная</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="../sections/operating-systems.html">
-                        Операционные системы
-                    </a>
-                </nav>
-
-                <article>
-                    <header class="article-header">
-                        <span class="article-category">
-                            Операционные системы
-                        </span>
-
-                        <h1>Права доступа в Linux</h1>
-
-                        <p class="article-lead">
-                            Кто может читать, изменять и запускать файлы
-                            и как проверить эти разрешения.
-                        </p>
-                    </header>
-
-                    <details class="article-toc" open>
-                        <summary>В этой статье</summary>
-
-                        <ol>
-                            <li><a href="#users">Для кого задаются права</a></li>
-                            <li><a href="#permissions">Что означают r, w и x</a></li>
-                            <li><a href="#view">Как посмотреть права</a></li>
-                            <li><a href="#change">Как изменить права</a></li>
-                            <li><a href="#summary">Что запомнить</a></li>
-                        </ol>
-                    </details>
-
-                    <div class="article-body" data-no-copy>
-                        <section id="users">
-                            <h2>Для кого задаются права</h2>
-
-                            <p>
-                                В Linux у файла есть владелец и группа.
-                                Базовые права задаются отдельно для трёх
-                                категорий пользователей:
-                            </p>
-
-                            <ul>
-                                <li>
-                                    <strong>Владелец</strong> — пользователь,
-                                    которому принадлежит файл.
-                                </li>
-                                <li>
-                                    <strong>Группа</strong> — пользователи,
-                                    входящие в группу файла.
-                                </li>
-                                <li>
-                                    <strong>Остальные</strong> — пользователи,
-                                    которые не являются владельцем
-                                    и не входят в группу файла.
-                                </li>
-                            </ul>
-                        </section>
-
-                        <section id="permissions">
-                            <h2>Что означают r, w и x</h2>
-
-                            <p>Для обычного файла используются три разрешения:</p>
-
-                            <ul>
-                                <li>
-                                    <code>r</code> — чтение содержимого.
-                                </li>
-                                <li>
-                                    <code>w</code> — изменение содержимого.
-                                </li>
-                                <li>
-                                    <code>x</code> — выполнение файла как программы.
-                                </li>
-                            </ul>
-
-                            <p>
-                                Для каталогов смысл отличается:
-                                <code>r</code> позволяет читать список имён,
-                                <code>x</code> — проходить через каталог
-                                и обращаться к его элементам по имени.
-                                Для создания и удаления записей обычно
-                                нужны вместе <code>w</code> и <code>x</code>.
-                            </p>
-
-                            <aside class="article-note">
-                                <p>
-                                    Запрет записи в файл сам по себе
-                                    не запрещает его удаление. Удаление зависит
-                                    прежде всего от прав на содержащий его каталог
-                                    и дополнительных ограничений.
-                                </p>
-                            </aside>
-                        </section>
-
-                        <section id="view">
-                            <h2>Как посмотреть права</h2>
-
-                            <p>
-                                Команда <code>ls -l</code> показывает
-                                подробную информацию о файле:
-                            </p>
-
-                            <pre><code>ls -l notes.txt</code></pre>
-
-                            <p>
-                                Начало строки вывода может выглядеть так:
-                            </p>
-
-                            <pre><code>-rw-r-----</code></pre>
-
-                            <ul>
-                                <li>
-                                    Первый <code>-</code> означает обычный файл.
-                                </li>
-                                <li>
-                                    <code>rw-</code> — владелец может
-                                    читать и изменять файл.
-                                </li>
-                                <li>
-                                    <code>r--</code> — группа может только читать.
-                                </li>
-                                <li>
-                                    <code>---</code> — для остальных
-                                    базовые разрешения не предоставлены.
-                                </li>
-                            </ul>
-                        </section>
-
-                        <section id="change">
-                            <h2>Как изменить права</h2>
-
-                            <p>
-                                Команда <code>chmod</code> изменяет права доступа.
-                                Например, для принадлежащего тебе файла
-                                <code>notes.txt</code>:
-                            </p>
-
-                            <pre><code>chmod 640 notes.txt</code></pre>
-
-                            <p>
-                                Три цифры соответствуют владельцу, группе
-                                и остальным пользователям. Каждая цифра —
-                                сумма разрешений:
-                                чтение — <code>4</code>,
-                                запись — <code>2</code>,
-                                выполнение — <code>1</code>.
-                            </p>
-
-                            <ul>
-                                <li>
-                                    <code>6 = 4 + 2</code> — чтение и запись.
-                                </li>
-                                <li>
-                                    <code>4</code> — только чтение.
-                                </li>
-                                <li>
-                                    <code>0</code> — нет разрешений.
-                                </li>
-                            </ul>
-
-                            <p>
-                                Поэтому режим <code>640</code>
-                                соответствует записи <code>rw-r-----</code>.
-                                Для личного файла, доступ к которому нужен
-                                только владельцу, можно установить:
-                            </p>
-
-                            <pre><code>chmod 600 notes.txt</code></pre>
-
-                            <aside class="article-note">
-                                <p>
-                                    Здесь разобраны базовые права.
-                                    На фактический доступ также могут влиять
-                                    ACL, права на родительские каталоги
-                                    и привилегии процесса.
-                                </p>
-                            </aside>
-                        </section>
-
-                        <section id="summary">
-                            <h2>Что запомнить</h2>
-
-                            <ul>
-                                <li>
-                                    Права задаются для владельца,
-                                    группы и остальных пользователей.
-                                </li>
-                                <li>
-                                    Буквы r, w и x обозначают чтение,
-                                    запись и выполнение; для каталогов
-                                    их смысл отличается.
-                                </li>
-                                <li>
-                                    Команда ls -l показывает права,
-                                    а chmod позволяет их изменить.
-                                </li>
-                            </ul>
-                        </section>
-                    </div>
-
-                    <footer class="article-footer">
-                        <p>
-                            Источник:
-                            <a
-                                href="https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html"
-                                class="text-link"
-                            >
-                                документация GNU Coreutils о правах доступа
-                            </a>.
-                        </p>
-
-                        <a
-                            href="../sections/operating-systems.html"
-                            class="text-link"
-                        >
-                            Все статьи раздела →
-                        </a>
-                    </footer>
-                </article>
-            </main>
-
-            <footer class="site-footer">
-                <p class="footer-label">Статистика посещений</p>
-
-                <a
-                    class="metrika-informer"
-                    href="https://metrika.yandex.ru/stat/?id=114764607&amp;from=informer"
-                    target="_blank"
-                    rel="nofollow noopener"
-                >
-                    <img
-                        src="https://informer.yandex.ru/informer/114764607/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
-                        width="88"
-                        height="31"
-                        alt="Яндекс Метрика: статистика посещений"
-                        title="Данные за сегодня: просмотры, визиты и посетители"
-                    >
-                </a>
-
-                <div class="online-counter">
-                    <span>Сейчас на сайте:</span>
-
-                    <div class="online-counter-widget">
-                        <script id="_wau1hd">
-                            var _wau = _wau || [];
-                            _wau.push([
-                                "dynamic",
-                                "wks6mmv06e",
-                                "1hd",
-                                "b4a7d6ffffff",
-                                "small"
-                            ]);
-                        </script>
-                        <script async src="https://waust.at/d.js"></script>
-                    </div>
-                </div>
-            </footer>
+      <div class="page-content">
+        <div class="page-tools">
+          <button class="theme-button" type="button">Тёмная тема</button>
         </div>
+        <main class="article-page">
+          <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="../index.html">Главная</a>
+            <span aria-hidden="true">/</span>
+            <a href="../sections/operating-systems.html">
+              Операционные системы
+            </a>
+          </nav>
+
+          <article>
+            <header class="article-header">
+              <span class="article-category"> Операционные системы </span>
+
+              <h1>Права доступа в Linux</h1>
+
+              <p class="article-lead">
+                Кто может читать, изменять и запускать файлы и как проверить эти
+                разрешения.
+              </p>
+            </header>
+
+            <details class="article-toc" open>
+              <summary>В этой статье</summary>
+
+              <ol>
+                <li><a href="#users">Для кого задаются права</a></li>
+                <li><a href="#permissions">Что означают r, w и x</a></li>
+                <li><a href="#view">Как посмотреть права</a></li>
+                <li><a href="#change">Как изменить права</a></li>
+                <li><a href="#summary">Что запомнить</a></li>
+              </ol>
+            </details>
+
+            <div class="article-body" data-no-copy>
+              <section id="users">
+                <h2>Для кого задаются права</h2>
+
+                <p>
+                  В Linux у файла есть владелец и группа. Базовые права задаются
+                  отдельно для трёх категорий пользователей:
+                </p>
+
+                <ul>
+                  <li>
+                    <strong>Владелец</strong> — пользователь, которому
+                    принадлежит файл.
+                  </li>
+                  <li>
+                    <strong>Группа</strong> — пользователи, входящие в группу
+                    файла.
+                  </li>
+                  <li>
+                    <strong>Остальные</strong> — пользователи, которые не
+                    являются владельцем и не входят в группу файла.
+                  </li>
+                </ul>
+              </section>
+
+              <section id="permissions">
+                <h2>Что означают r, w и x</h2>
+
+                <p>Для обычного файла используются три разрешения:</p>
+
+                <ul>
+                  <li><code>r</code> — чтение содержимого.</li>
+                  <li><code>w</code> — изменение содержимого.</li>
+                  <li><code>x</code> — выполнение файла как программы.</li>
+                </ul>
+
+                <p>
+                  Для каталогов смысл отличается:
+                  <code>r</code> позволяет читать список имён, <code>x</code> —
+                  проходить через каталог и обращаться к его элементам по имени.
+                  Для создания и удаления записей обычно нужны вместе
+                  <code>w</code> и <code>x</code>.
+                </p>
+
+                <aside class="article-note">
+                  <p>
+                    Запрет записи в файл сам по себе не запрещает его удаление.
+                    Удаление зависит прежде всего от прав на содержащий его
+                    каталог и дополнительных ограничений.
+                  </p>
+                </aside>
+              </section>
+
+              <section id="view">
+                <h2>Как посмотреть права</h2>
+
+                <p>
+                  Команда <code>ls -l</code> показывает подробную информацию о
+                  файле:
+                </p>
+
+                <pre><code>ls -l notes.txt</code></pre>
+
+                <p>Начало строки вывода может выглядеть так:</p>
+
+                <pre><code>-rw-r-----</code></pre>
+
+                <ul>
+                  <li>Первый <code>-</code> означает обычный файл.</li>
+                  <li>
+                    <code>rw-</code> — владелец может читать и изменять файл.
+                  </li>
+                  <li><code>r--</code> — группа может только читать.</li>
+                  <li>
+                    <code>---</code> — для остальных базовые разрешения не
+                    предоставлены.
+                  </li>
+                </ul>
+              </section>
+
+              <section id="change">
+                <h2>Как изменить права</h2>
+
+                <p>
+                  Команда <code>chmod</code> изменяет права доступа. Например,
+                  для принадлежащего тебе файла <code>notes.txt</code>:
+                </p>
+
+                <pre><code>chmod 640 notes.txt</code></pre>
+
+                <p>
+                  Три цифры соответствуют владельцу, группе и остальным
+                  пользователям. Каждая цифра — сумма разрешений: чтение —
+                  <code>4</code>, запись — <code>2</code>, выполнение —
+                  <code>1</code>.
+                </p>
+
+                <ul>
+                  <li><code>6 = 4 + 2</code> — чтение и запись.</li>
+                  <li><code>4</code> — только чтение.</li>
+                  <li><code>0</code> — нет разрешений.</li>
+                </ul>
+
+                <p>
+                  Поэтому режим <code>640</code> соответствует записи
+                  <code>rw-r-----</code>. Для личного файла, доступ к которому
+                  нужен только владельцу, можно установить:
+                </p>
+
+                <pre><code>chmod 600 notes.txt</code></pre>
+
+                <aside class="article-note">
+                  <p>
+                    Здесь разобраны базовые права. На фактический доступ также
+                    могут влиять ACL, права на родительские каталоги и
+                    привилегии процесса.
+                  </p>
+                </aside>
+              </section>
+
+              <section id="summary">
+                <h2>Что запомнить</h2>
+
+                <ul>
+                  <li>
+                    Права задаются для владельца, группы и остальных
+                    пользователей.
+                  </li>
+                  <li>
+                    Буквы r, w и x обозначают чтение, запись и выполнение; для
+                    каталогов их смысл отличается.
+                  </li>
+                  <li>
+                    Команда ls -l показывает права, а chmod позволяет их
+                    изменить.
+                  </li>
+                </ul>
+              </section>
+            </div>
+
+            <footer class="article-footer">
+              <p>
+                Источник:
+                <a
+                  href="https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html"
+                  class="text-link"
+                >
+                  документация GNU Coreutils о правах доступа </a
+                >.
+              </p>
+
+              <a href="../sections/operating-systems.html" class="text-link">
+                Все статьи раздела →
+              </a>
+            </footer>
+          </article>
+        </main>
+
+        <footer class="site-footer">
+          <p class="footer-label">Статистика посещений</p>
+
+          <a
+            class="metrika-informer"
+            href="https://metrika.yandex.ru/stat/?id=114764607&amp;from=informer"
+            target="_blank"
+            rel="nofollow noopener"
+          >
+            <img
+              src="https://informer.yandex.ru/informer/114764607/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
+              width="88"
+              height="31"
+              alt="Яндекс Метрика: статистика посещений"
+              title="Данные за сегодня: просмотры, визиты и посетители"
+            />
+          </a>
+
+          <div class="online-counter">
+            <span>Сейчас на сайте:</span>
+
+            <div class="online-counter-widget">
+              <script id="_wau1hd">
+                var _wau = _wau || [];
+                _wau.push([
+                  "dynamic",
+                  "wks6mmv06e",
+                  "1hd",
+                  "b4a7d6ffffff",
+                  "small",
+                ]);
+              </script>
+              <script async src="https://waust.at/d.js"></script>
+            </div>
+          </div>
+        </footer>
+      </div>
     </div>
-</body>
+  </body>
 </html>

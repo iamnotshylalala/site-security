@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Что защищает HTTPS</title>
+
+    <meta
+        name="description"
+        content="Как HTTPS защищает соединение с сайтом, зачем нужен TLS и почему защищённое соединение не гарантирует честность сайта."
+    >
+    <meta
+        name="keywords"
+        content="HTTPS, TLS, веб-безопасность, шифрование, сертификат"
+    >
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/main.js" defer></script>
+
+    <!-- Google tag -->
+    <script
+        async
+        src="https://www.googletagmanager.com/gtm.js?id=GTM-WQWCMHCT"
+    ></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+        <!-- Yandex.Metrika counter -->
+    <script>
+        (function(m,e,t,r,i,k,a){
+            m[i] = m[i] || function(){
+                (m[i].a = m[i].a || []).push(arguments);
+            };
+
+            m[i].l = 1 * new Date();
+
+            for (var j = 0; j < document.scripts.length; j++) {
+                if (document.scripts[j].src === r) {
+                    return;
+                }
+            }
+
+            k = e.createElement(t);
+            a = e.getElementsByTagName(t)[0];
+            k.async = 1;
+            k.src = r;
+            a.parentNode.insertBefore(k, a);
+        })(
+            window,
+            document,
+            'script',
+            'https://mc.yandex.ru/metrika/tag.js?id=114764607',
+            'ym'
+        );
+
+        ym(114764607, 'init', {
+            ssr: true,
+            webvisor: true,
+            clickmap: true,
+            ecommerce: "dataLayer",
+            referrer: document.referrer,
+            url: location.href,
+            accurateTrackBounce: true,
+            trackLinks: true
+        });
+    </script>
+
+    <noscript>
+        <div>
+            <img
+                src="https://mc.yandex.ru/watch/114764607"
+                style="position:absolute; left:-9999px;"
+                alt=""
+            >
+        </div>
+    </noscript>
+    <!-- /Yandex.Metrika counter -->
+    <div class="site-layout">
+        <aside class="sidebar">
+            <a href="../index.html" class="site-logo">Компьютерная безопасность</a>
+            <nav aria-label="Основная навигация">
+                <ul>
+                    <li><a href="../index.html">Главная</a></li>
+                    <li><a href="../articles.html">Все статьи</a></li>
+                </ul>
+
+                <p class="nav-label">Разделы</p>
+
+                <ul>
+                    <li>
+                        <a href="../sections/basics.html">Основы ИБ</a>
+                    </li>
+                    <li>
+                        <a href="../sections/networks.html">Сети и интернет</a>
+                    </li>
+                    <li>
+                        <a href="../sections/operating-systems.html">Операционные системы</a>
+                    </li>
+                    <li>
+                        <a href="../sections/web-security.html">Веб-безопасность</a>
+                    </li>
+                    <li>
+                        <a href="../sections/cryptography.html">Криптография</a>
+                    </li>
+                    <li>
+                        <a href="../sections/personal-security.html">Личная безопасность</a>
+                    </li>
+                </ul>
+
+                <ul class="nav-extra">
+                    <li><a href="../glossary.html">Словарь</a></li>
+                    <li><a href="../about.html">Об авторах</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="page-content">
+            <div class="page-tools">
+                <button class="theme-button" type="button">
+                    Тёмная тема
+                </button>
+            </div>
+            <main class="article-page">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a href="../index.html">Главная</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="../sections/web-security.html">Веб-безопасность</a>
+                </nav>
+
+                <article>
+                    <header class="article-header">
+                        <span class="article-category">Веб-безопасность</span>
+                        <h1>Что защищает HTTPS</h1>
+                        <p class="article-lead">
+                            Как защищается обмен данными между браузером
+                            и сайтом и где заканчиваются возможности HTTPS.
+                        </p>
+                    </header>
+
+                    <details class="article-toc" open>
+                        <summary>В этой статье</summary>
+                        <ol>
+                            <li><a href="#connection">HTTP и HTTPS</a></li>
+                            <li><a href="#protection">Что обеспечивает TLS</a></li>
+                            <li><a href="#limits">Чего HTTPS не гарантирует</a></li>
+                            <li><a href="#summary">Что запомнить</a></li>
+                        </ol>
+                    </details>
+
+                    <div class="article-body" data-no-copy>
+                        <section id="connection">
+                            <h2>HTTP и HTTPS</h2>
+                            <p>
+                                HTTP используется для обмена запросами
+                                и ответами между браузером и сервером.
+                                Сам по себе HTTP не шифрует этот обмен.
+                            </p>
+                            <p>
+                                HTTPS — это HTTP с защитой соединения
+                                с помощью TLS. Перед передачей данных
+                                стороны согласуют параметры защиты.
+                            </p>
+                        </section>
+
+                        <section id="protection">
+                            <h2>Что обеспечивает TLS</h2>
+                            <ul>
+                                <li>
+                                    <strong>Конфиденциальность.</strong>
+                                    Передаваемые данные шифруются,
+                                    чтобы посторонние не могли прочитать
+                                    их содержимое при перехвате.
+                                </li>
+                                <li>
+                                    <strong>Целостность.</strong>
+                                    Защита позволяет обнаруживать изменение
+                                    данных при передаче.
+                                </li>
+                                <li>
+                                    <strong>Аутентификация сервера.</strong>
+                                    Браузер проверяет сертификат,
+                                    его соответствие имени сайта
+                                    и доверие к цепочке сертификатов.
+                                </li>
+                            </ul>
+                            <p>
+                                Эти механизмы защищают обмен между браузером
+                                и сервером, к которому установлено соединение.
+                            </p>
+                        </section>
+
+                        <section id="limits">
+                            <h2>Чего HTTPS не гарантирует</h2>
+                            <p>
+                                HTTPS не проверяет честность владельца сайта.
+                                Мошеннический сайт тоже может использовать
+                                действительный сертификат для своего домена.
+                            </p>
+                            <aside class="article-note">
+                                <p>
+                                    Защищённое соединение с поддельным сайтом
+                                    остаётся соединением с поддельным сайтом.
+                                    Проверяй адрес перед вводом данных.
+                                </p>
+                            </aside>
+                            <p>
+                                HTTPS также не предотвращает утечку информации
+                                из взломанного сервера или заражённого устройства.
+                                Его задача — защищать данные в процессе передачи.
+                            </p>
+                        </section>
+
+                        <section id="summary">
+                            <h2>Что запомнить</h2>
+                            <ul>
+                                <li>HTTPS использует TLS для защиты соединения.</li>
+                                <li>
+                                    TLS обеспечивает шифрование, целостность
+                                    и проверку подлинности сервера.
+                                </li>
+                                <li>
+                                    Наличие HTTPS не доказывает,
+                                    что сайту можно доверять свои данные.
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <footer class="article-footer">
+                        <p>
+                            Источник:
+                            <a
+                                href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"
+                                class="text-link"
+                            >MDN: Transport Layer Security</a>.
+                        </p>
+                        <a href="../sections/web-security.html" class="text-link">
+                            Все статьи раздела →
+                        </a>
+                    </footer>
+                </article>
+            </main>
+
+            <footer class="site-footer">
+                <p class="footer-label">Статистика посещений</p>
+
+                <a
+                    class="metrika-informer"
+                    href="https://metrika.yandex.ru/stat/?id=114764607&amp;from=informer"
+                    target="_blank"
+                    rel="nofollow noopener"
+                >
+                    <img
+                        src="https://informer.yandex.ru/informer/114764607/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
+                        width="88"
+                        height="31"
+                        alt="Яндекс Метрика: статистика посещений"
+                        title="Данные за сегодня: просмотры, визиты и посетители"
+                    >
+                </a>
+
+                <div class="online-counter">
+                    <span>Сейчас на сайте:</span>
+
+                    <div class="online-counter-widget">
+                        <script id="_wau1hd">
+                            var _wau = _wau || [];
+                            _wau.push([
+                                "dynamic",
+                                "wks6mmv06e",
+                                "1hd",
+                                "b4a7d6ffffff",
+                                "small"
+                            ]);
+                        </script>
+                        <script async src="https://waust.at/d.js"></script>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,204 +1,209 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Операционные системы</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css" />
     <script src="../js/main.js" defer></script>
     <meta
-        name="description"
-        content="Статьи о безопасности операционных систем: права доступа, учётные записи и защита файлов."
-    >
+      name="description"
+      content="Статьи о безопасности операционных систем: права доступа, учётные записи и защита файлов."
+    />
     <meta
-        name="keywords"
-        content="операционные системы, Linux, права доступа, безопасность файлов"
-    >
+      name="keywords"
+      content="операционные системы, Linux, права доступа, безопасность файлов"
+    />
 
-        <!-- Google tag -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WQWCMHCT"></script>
+    <!-- Google tag -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-WQWCMHCT"
+    ></script>
     <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
     </script>
-</head>
-<body>
-        <!-- Yandex.Metrika counter -->
+  </head>
+  <body>
+    <!-- Yandex.Metrika counter -->
     <script>
-        (function(m,e,t,r,i,k,a){
-            m[i] = m[i] || function(){
-                (m[i].a = m[i].a || []).push(arguments);
-            };
+      (function (m, e, t, r, i, k, a) {
+        m[i] =
+          m[i] ||
+          function () {
+            (m[i].a = m[i].a || []).push(arguments);
+          };
 
-            m[i].l = 1 * new Date();
+        m[i].l = 1 * new Date();
 
-            for (var j = 0; j < document.scripts.length; j++) {
-                if (document.scripts[j].src === r) {
-                    return;
-                }
-            }
+        for (var j = 0; j < document.scripts.length; j++) {
+          if (document.scripts[j].src === r) {
+            return;
+          }
+        }
 
-            k = e.createElement(t);
-            a = e.getElementsByTagName(t)[0];
-            k.async = 1;
-            k.src = r;
-            a.parentNode.insertBefore(k, a);
-        })(
-            window,
-            document,
-            'script',
-            'https://mc.yandex.ru/metrika/tag.js?id=114764607',
-            'ym'
-        );
+        k = e.createElement(t);
+        a = e.getElementsByTagName(t)[0];
+        k.async = 1;
+        k.src = r;
+        a.parentNode.insertBefore(k, a);
+      })(
+        window,
+        document,
+        "script",
+        "https://mc.yandex.ru/metrika/tag.js?id=114764607",
+        "ym",
+      );
 
-        ym(114764607, 'init', {
-            ssr: true,
-            webvisor: true,
-            clickmap: true,
-            ecommerce: "dataLayer",
-            referrer: document.referrer,
-            url: location.href,
-            accurateTrackBounce: true,
-            trackLinks: true
-        });
+      ym(114764607, "init", {
+        ssr: true,
+        webvisor: true,
+        clickmap: true,
+        ecommerce: "dataLayer",
+        referrer: document.referrer,
+        url: location.href,
+        accurateTrackBounce: true,
+        trackLinks: true,
+      });
     </script>
 
     <noscript>
-        <div>
-            <img
-                src="https://mc.yandex.ru/watch/114764607"
-                style="position:absolute; left:-9999px;"
-                alt=""
-            >
-        </div>
+      <div>
+        <img
+          src="https://mc.yandex.ru/watch/114764607"
+          style="position: absolute; left: -9999px"
+          alt=""
+        />
+      </div>
     </noscript>
     <!-- /Yandex.Metrika counter -->
 
     <div class="site-layout">
-        <aside class="sidebar">
-            <a href="../index.html" class="site-logo">Компьютерная безопасность</a>
-            <nav aria-label="Основная навигация">
-                <ul>
-                    <li><a href="../index.html">Главная</a></li>
-                    <li><a href="../articles.html">Все статьи</a></li>
-                </ul>
+      <aside class="sidebar">
+        <a href="../index.html" class="site-logo">Компьютерная безопасность</a>
+        <nav aria-label="Основная навигация">
+          <ul>
+            <li><a href="../index.html">Главная</a></li>
+            <li><a href="../articles.html">Все статьи</a></li>
+          </ul>
 
-                <p class="nav-label">Разделы</p>
+          <p class="nav-label">Разделы</p>
 
-                <ul>
-                    <li>
-                        <a href="../sections/basics.html">Основы ИБ</a>
-                    </li>
-                    <li>
-                        <a href="../sections/networks.html" >Сети и интернет</a>
-                    </li>
-                    <li>
-                        <a href="../sections/operating-systems.html" aria-current="page">Операционные системы</a>
-                    </li>
-                    <li>
-                        <a href="../sections/web-security.html">Веб-безопасность</a>
-                    </li>
-                    <li>
-                        <a href="../sections/cryptography.html">Криптография</a>
-                    </li>
-                    <li>
-                        <a href="../sections/personal-security.html" aria-current="page">Личная безопасность</a>
-                    </li>
-                </ul>
+          <ul>
+            <li>
+              <a href="../sections/basics.html">Основы ИБ</a>
+            </li>
+            <li>
+              <a href="../sections/networks.html">Сети и интернет</a>
+            </li>
+            <li>
+              <a href="../sections/operating-systems.html" aria-current="page"
+                >Операционные системы</a
+              >
+            </li>
+            <li>
+              <a href="../sections/web-security.html">Веб-безопасность</a>
+            </li>
+            <li>
+              <a href="../sections/cryptography.html">Криптография</a>
+            </li>
+            <li>
+              <a href="../sections/personal-security.html"
+                >Личная безопасность</a
+              >
+            </li>
+          </ul>
 
-                <ul class="nav-extra">
-                    <li><a href="../glossary.html">Словарь</a></li>
-                    <li><a href="../about.html">Об авторах</a></li>
-                </ul>
-            </nav>
-        </aside>
+          <ul class="nav-extra">
+            <li><a href="../glossary.html">Словарь</a></li>
+            <li><a href="../about.html">Об авторах</a></li>
+          </ul>
+        </nav>
+      </aside>
 
-        <div class="page-content">
-            <div class="page-tools">
-                <button class="theme-button" type="button">
-                    Тёмная тема
-                </button>
-            </div>
-            
-            
-            <main class="section-page">
-                <nav class="breadcrumbs" aria-label="Хлебные крошки">
-                    <a href="../index.html">Главная</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Операционные системы</span>
-                </nav>
-
-                <header class="page-header">
-                    <h1>Операционные системы</h1>
-
-                    <p>
-                        Как система управляет доступом к файлам
-                        и помогает разделять права пользователей.
-                    </p>
-                </header>
-
-                <section aria-labelledby="section-articles-heading">
-                    <h2 id="section-articles-heading">Статьи раздела</h2>
-
-                    <ul class="article-list">
-                        <li class="article-item">
-                            <h3>
-                                <a href="../articles/linux-permissions.html">
-                                    Права доступа в Linux
-                                </a>
-                            </h3>
-
-                            <p>
-                                Владелец, группа, разрешения r, w и x.
-                                Как читать вывод ls и изменять права через chmod.
-                            </p>
-
-                            <span class="article-category">
-                                Операционные системы
-                            </span>
-                        </li>
-                    </ul>
-                </section>
-            </main>
-            <footer class="site-footer">
-                <p class="footer-label">Статистика посещений</p>
-
-                <a
-                    class="metrika-informer"
-                    href="https://metrika.yandex.ru/stat/?id=114764607&amp;from=informer"
-                    target="_blank"
-                    rel="nofollow noopener"
-                >
-                    <img
-                        src="https://informer.yandex.ru/informer/114764607/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
-                        width="88"
-                        height="31"
-                        alt="Яндекс Метрика: статистика посещений"
-                        title="Данные за сегодня: просмотры, визиты и посетители"
-                    >
-                </a>
-
-                <div class="online-counter">
-                    <span>Сейчас на сайте:</span>
-
-                    <div class="online-counter-widget">
-                        <script id="_wau1hd">
-                            var _wau = _wau || [];
-                            _wau.push([
-                                "dynamic",
-                                "wks6mmv06e",
-                                "1hd",
-                                "b4a7d6ffffff",
-                                "small"
-                            ]);
-                        </script>
-                        <script async src="https://waust.at/d.js"></script>
-                    </div>
-                </div>
-            </footer>
-
+      <div class="page-content">
+        <div class="page-tools">
+          <button class="theme-button" type="button">Тёмная тема</button>
         </div>
+
+        <main class="section-page">
+          <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="../index.html">Главная</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Операционные системы</span>
+          </nav>
+
+          <header class="page-header">
+            <h1>Операционные системы</h1>
+
+            <p>
+              Как система управляет доступом к файлам и помогает разделять права
+              пользователей.
+            </p>
+          </header>
+
+          <section aria-labelledby="section-articles-heading">
+            <h2 id="section-articles-heading">Статьи раздела</h2>
+
+            <ul class="article-list">
+              <li class="article-item">
+                <h3>
+                  <a href="../articles/linux-permissions.html">
+                    Права доступа в Linux
+                  </a>
+                </h3>
+
+                <p>
+                  Владелец, группа, разрешения r, w и x. Как читать вывод ls и
+                  изменять права через chmod.
+                </p>
+
+                <span class="article-category"> Операционные системы </span>
+              </li>
+            </ul>
+          </section>
+        </main>
+        <footer class="site-footer">
+          <p class="footer-label">Статистика посещений</p>
+
+          <a
+            class="metrika-informer"
+            href="https://metrika.yandex.ru/stat/?id=114764607&amp;from=informer"
+            target="_blank"
+            rel="nofollow noopener"
+          >
+            <img
+              src="https://informer.yandex.ru/informer/114764607/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
+              width="88"
+              height="31"
+              alt="Яндекс Метрика: статистика посещений"
+              title="Данные за сегодня: просмотры, визиты и посетители"
+            />
+          </a>
+
+          <div class="online-counter">
+            <span>Сейчас на сайте:</span>
+
+            <div class="online-counter-widget">
+              <script id="_wau1hd">
+                var _wau = _wau || [];
+                _wau.push([
+                  "dynamic",
+                  "wks6mmv06e",
+                  "1hd",
+                  "b4a7d6ffffff",
+                  "small",
+                ]);
+              </script>
+              <script async src="https://waust.at/d.js"></script>
+            </div>
+          </div>
+        </footer>
+      </div>
     </div>
-</body>
+  </body>
 </html>

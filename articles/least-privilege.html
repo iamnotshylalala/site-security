@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Принуип наименьших привилегий</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/main.js" defer></script>
+    <meta
+    name="description"
+    content="Зачем ограничивать права пользователей и программ и как применять принцип наименьших привилегий."
+    >
+    <meta
+        name="keywords"
+        content="информационная безопасность, права доступа, наименьшие привилегии"
+    >
+        <!-- Google tag -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WQWCMHCT"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    </script>
+</head>
+<body>
+        <!-- Yandex.Metrika counter -->
+    <script>
+        (function(m,e,t,r,i,k,a){
+            m[i] = m[i] || function(){
+                (m[i].a = m[i].a || []).push(arguments);
+            };
+
+            m[i].l = 1 * new Date();
+
+            for (var j = 0; j < document.scripts.length; j++) {
+                if (document.scripts[j].src === r) {
+                    return;
+                }
+            }
+
+            k = e.createElement(t);
+            a = e.getElementsByTagName(t)[0];
+            k.async = 1;
+            k.src = r;
+            a.parentNode.insertBefore(k, a);
+        })(
+            window,
+            document,
+            'script',
+            'https://mc.yandex.ru/metrika/tag.js?id=114764607',
+            'ym'
+        );
+
+        ym(114764607, 'init', {
+            ssr: true,
+            webvisor: true,
+            clickmap: true,
+            ecommerce: "dataLayer",
+            referrer: document.referrer,
+            url: location.href,
+            accurateTrackBounce: true,
+            trackLinks: true
+        });
+    </script>
+
+    <noscript>
+        <div>
+            <img
+                src="https://mc.yandex.ru/watch/114764607"
+                style="position:absolute; left:-9999px;"
+                alt=""
+            >
+        </div>
+    </noscript>
+    <!-- /Yandex.Metrika counter -->
+
+    <div class="site-layout">
+        <aside class="sidebar">
+            <a href="../index.html" class="site-logo">Компьютерная безопасность</a>
+            <nav aria-label="Основная навигация">
+                <ul>
+                    <li><a href="../index.html">Главная</a></li>
+                    <li><a href="../articles.html">Все статьи</a></li>
+                </ul>
+
+                <p class="nav-label">Разделы</p>
+
+                <ul>
+                    <li>
+                        <a href="../sections/basics.html">Основы ИБ</a>
+                    </li>
+                    <li>
+                        <a href="../sections/networks.html" >Сети и интернет</a>
+                    </li>
+                    <li>
+                        <a href="../sections/operating-systems.html" aria-current="page">Операционные системы</a>
+                    </li>
+                    <li>
+                        <a href="../sections/web-security.html">Веб-безопасность</a>
+                    </li>
+                    <li>
+                        <a href="../sections/cryptography.html">Криптография</a>
+                    </li>
+                    <li>
+                        <a href="../sections/personal-security.html">Личная безопасность</a>
+                    </li>
+                </ul>
+
+                <ul class="nav-extra">
+                    <li><a href="../glossary.html">Словарь</a></li>
+                    <li><a href="../about.html">Об авторах</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="page-content">
+            <div class="page-tools">
+                <button class="theme-button" type="button">
+                    Тёмная тема
+                </button>
+            </div>
+            <main class="article-page">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a href="../index.html">Главная</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="../sections/basics.html">Основы ИБ</a>
+                </nav>
+
+                <article>
+                    <header class="article-header">
+                        <span class="article-category">Основы ИБ</span>
+                        <h1>Принцип наименьших привилегий</h1>
+                        <p class="article-lead">
+                            Почему пользователям и программам стоит выдавать
+                            только необходимые права.
+                        </p>
+                    </header>
+
+                    <details class="article-toc" open>
+                        <summary>В этой статье</summary>
+                        <ol>
+                            <li><a href="#principle">В чём принцип</a></li>
+                            <li><a href="#example">Пример с общей папкой</a></li>
+                            <li><a href="#practice">Как применять</a></li>
+                            <li><a href="#summary">Что запомнить</a></li>
+                        </ol>
+                    </details>
+
+                    <div class="article-body" data-no-copy>
+                        <section id="principle">
+                            <h2>В чём принцип</h2>
+                            <p>
+                                Принцип наименьших привилегий означает,
+                                что пользователю или программе предоставляют
+                                только те права, которые необходимы
+                                для выполнения конкретной задачи.
+                            </p>
+                            <p>
+                                Если человеку нужно прочитать документ,
+                                ему не обязательно разрешать его изменение
+                                или удаление. Возможность управлять всей
+                                системой также не нужна для обычной работы с текстом.
+                            </p>
+                        </section>
+
+                        <section id="example">
+                            <h2>Пример с общей папкой</h2>
+                            <p>
+                                Представим папку с учебными материалами.
+                                Преподаватель размещает задания,
+                                а студенты скачивают их.
+                            </p>
+                            <ul>
+                                <li>
+                                    Преподавателю нужны права добавлять
+                                    и изменять материалы.
+                                </li>
+                                <li>
+                                    Студентам достаточно права чтения.
+                                </li>
+                                <li>
+                                    Для сдачи работ можно выделить
+                                    отдельное место с другими разрешениями.
+                                </li>
+                            </ul>
+                            <p>
+                                Такое разделение уменьшает вероятность
+                                случайного изменения общих заданий.
+                            </p>
+                        </section>
+
+                        <section id="practice">
+                            <h2>Как применять</h2>
+                            <ul>
+                                <li>
+                                    Использовать обычную учётную запись
+                                    для повседневной работы.
+                                </li>
+                                <li>
+                                    Повышать права только для действий,
+                                    которым это действительно требуется.
+                                </li>
+                                <li>
+                                    Проверять, зачем приложение запрашивает
+                                    доступ к камере, микрофону или файлам.
+                                </li>
+                                <li>
+                                    Убирать доступ, когда задача завершена.
+                                </li>
+                            </ul>
+                            <aside class="article-note">
+                                <p>
+                                    Ограничение прав не исключает все атаки,
+                                    но помогает уменьшить последствия ошибки
+                                    или компрометации учётной записи.
+                                </p>
+                            </aside>
+                        </section>
+
+                        <section id="summary">
+                            <h2>Что запомнить</h2>
+                            <ul>
+                                <li>Права должны соответствовать задаче.</li>
+                                <li>Доступ к чтению не требует права изменения.</li>
+                                <li>Ненужные разрешения следует отзывать.</li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <footer class="article-footer">
+                        <p>
+                            Источник:
+                            <a
+                                href="https://csrc.nist.gov/glossary/term/least_privilege"
+                                class="text-link"
+                            >словарь NIST: Least privilege</a>.
+                        </p>
+                        <a href="../sections/basics.html" class="text-link">
+                            Все статьи раздела →
+                        </a>
+                    </footer>
+                </article>
+            </main>
+            
+           
+            <footer class="site-footer">
+                <p class="footer-label">Статистика посещений</p>
+
+                <a
+                    class="metrika-informer"
+                    href="https://metrika.yandex.ru/stat/?id=114764607&amp;from=informer"
+                    target="_blank"
+                    rel="nofollow noopener"
+                >
+                    <img
+                        src="https://informer.yandex.ru/informer/114764607/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
+                        width="88"
+                        height="31"
+                        alt="Яндекс Метрика: статистика посещений"
+                        title="Данные за сегодня: просмотры, визиты и посетители"
+                    >
+                </a>
+
+                <div class="online-counter">
+                    <span>Сейчас на сайте:</span>
+
+                    <div class="online-counter-widget">
+                        <script id="_wau1hd">
+                            var _wau = _wau || [];
+                            _wau.push([
+                                "dynamic",
+                                "wks6mmv06e",
+                                "1hd",
+                                "b4a7d6ffffff",
+                                "small"
+                            ]);
+                        </script>
+                        <script async src="https://waust.at/d.js"></script>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+</body>
+</html>
