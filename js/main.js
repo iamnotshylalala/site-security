@@ -167,3 +167,13 @@ document.addEventListener("copy", function(event){
         }
     }
 });
+
+document.querySelectorAll(".metrika-informer img").forEach(function (image) {
+    function hideUnavailableInformer() {
+        image.hidden = true;
+    }
+    image.addEventListener("error", hideUnavailableInformer);
+    if (image.complete && image.naturalWidth === 0) {
+        hideUnavailableInformer();
+    }
+});
